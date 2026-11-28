@@ -41,6 +41,7 @@ h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:12px 0 6px}
 .chip.pur{background:var(--purb);color:var(--pur)}.chip.warn{background:var(--warnb);color:var(--warn)}
 .rule{background:var(--acc2);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:8px 0}
 .rule p{margin:4px 0}
+.intro ul{margin:4px 0 8px;padding-left:20px}.intro li{margin:3px 0}
 .ex{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
 .ex h4{margin:0 0 6px;font-size:14px}
 .step{padding:6px 0;border-top:1px solid var(--line)}.step:first-of-type{border-top:0}
@@ -286,6 +287,7 @@ const typeLabel = { mcq: 'Multiple choice', multi: 'Multiple response', num: 'Nu
 function renderCard(el, c) {
   const ch = chById(c.ch);
   let h = `<div class="card"><div>${(c.lo || []).map(l => `<span class="chip">${l}</span>`).join('')}${c.beyond ? '<span class="chip pur">Beyond syllabus: real-world context</span>' : ''}${c.refresh ? '<span class="chip warn">Refresher</span>' : ''}</div><h2>${c.title}</h2>`;
+  if (c.intro) h += `<div class="intro">${c.intro}</div>`;
   if (c.rule) h += `<div class="rule">${c.rule}</div>`;
   if (c.svg) h += `<div>${c.svg}</div>`;
   if (c.body) h += `<div>${c.body}</div>`;
@@ -588,7 +590,7 @@ function vAbout() {
 /* ---------- glossary, search and look-up ---------- */
 const GL = (DATA.glossary || []).slice().sort((a, b) => a.t.localeCompare(b.t, 'en', { sensitivity: 'base' }));
 function plain(h) { return String(h || '').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim(); }
-const CTXT = {}; CARDS.forEach(c => { CTXT[c.id] = plain([c.title, c.rule, c.body, c.ex && c.ex.given, c.ex && c.ex.q, c.ex && c.ex.req, c.ex && c.ex.steps.map(x => typeof x === 'string' ? x : x.d + ' ' + (x.w || '')).join(' '), c.ex && c.ex.pattern, c.trap].join(' ')).toLowerCase(); });
+const CTXT = {}; CARDS.forEach(c => { CTXT[c.id] = plain([c.title, c.intro, c.rule, c.body, c.ex && c.ex.given, c.ex && c.ex.q, c.ex && c.ex.req, c.ex && c.ex.steps.map(x => typeof x === 'string' ? x : x.d + ' ' + (x.w || '')).join(' '), c.ex && c.ex.pattern, c.trap].join(' ')).toLowerCase(); });
 const GTXT = GL.map(g => (g.t + ' ' + (g.aka || []).join(' ') + ' ' + plain(g.d)).toLowerCase());
 function cardLoc(id) { const it = ITEM[id]; if (!it) return '#/'; const ch = chById(it.ch); return `#/learn/${ch.id}/${ch.items.indexOf(it)}`; }
 const STOP = new Set('a an and are as at be by for from how in is it of on or the to what when which why with'.split(' '));

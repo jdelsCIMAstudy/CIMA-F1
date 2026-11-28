@@ -9,6 +9,16 @@
  ],
  "items": [
   {
+   "id": "c2-s01",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Why tax doesn't just use accounting profit",
+   "intro": "<p><b>The starting point.</b> Every company already works out a profit figure for its shareholders: <b>profit before tax (PBT)</b> in the statement of profit or loss. It would be simplest to tax that number. Tax authorities don't, for two reasons:</p><ul><li><b>Accounts involve judgement.</b> Management picks depreciation methods, useful lives and so on. If tax followed the accounts, two identical companies could pay different tax just by choosing different policies.</li><li><b>The government has its own policy aims.</b> It may refuse relief for some costs (political donations, entertaining customers) or tax some income under separate rules (rent, interest, dividends received).</li></ul><p><b>So the method is:</b> start from PBT, because it's already calculated, then make a short list of corrections to turn it into the figure the tax rules recognise. That corrected figure is <b>taxable profit</b>. The tax rate is applied to taxable profit, never to PBT.</p>",
+   "body": "<p>Every adjustment answers one question: <i>is this item in PBT, and does tax treat it the same way?</i> If yes, leave it. If not, undo the accounting treatment and put in the tax one. The next card turns that into a formula.</p>"
+  },
+  {
    "id": "c2-c01",
    "t": "c",
    "lo": [
@@ -471,6 +481,16 @@
      ]
     }
    ]
+  },
+  {
+   "id": "c2-s02",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Tax depreciation: the taxman's own version",
+   "intro": "<p><b>The problem.</b> When a company buys a machine, the accounts spread its cost over its life as <b>depreciation</b>. Tax doesn't accept that number, because management chose the method and life. But the company did spend real money, so it still deserves relief for the cost.</p><p><b>The fix.</b> Tax gives its own depreciation at rates set by law, the same for every business. It goes by several names, all meaning the same thing:</p><ul><li><b>Tax depreciation</b> = <b>capital allowances</b> = (for the yearly amount) <b>writing-down allowance (WDA)</b>.</li><li>The asset's remaining value in the tax records is its <b>tax written-down value (TWDV)</b>: cost minus all the allowances claimed so far. It's the tax twin of the accounts' carrying amount.</li></ul><p><b>In the computation:</b> add back the accounting depreciation (remove management's number), then deduct the tax depreciation (put in the law's number).</p>",
+   "body": "<p>Mini example: machine cost 1,000; tax allows 20% reducing balance.</p><span class=\"eq\">Yr 1  WDA 20% × 1,000 = 200\n      TWDV 1,000 − 200  = 800\nYr 2  WDA 20% × 800   = 160\n      TWDV 800 − 160    = 640</span><p>Reducing balance means each year's 20% is applied to what's <i>left</i> (the TWDV), not the original cost, so the allowance shrinks every year.</p>"
   },
   {
    "id": "c2-c04",
@@ -977,7 +997,8 @@
    "title": "Tax rate changes mid-year",
    "rule": "<span class=\"eq\">Tax = TP × (m₁/12 × r₁ + m₂/12 × r₂)\nm₁ + m₂ = 12, counted on the company's own year</span>",
    "body": "<p>Assume profits accrue evenly and time-apportion. The tax year's change date rarely matches the company year end, so count months from the company's start date.</p>",
-   "trap": "Counting months from 1 January. Start from the first month of the company's accounting period."
+   "trap": "Counting months from 1 January. Start from the first month of the company's accounting period.",
+   "intro": "<p><b>When this comes up.</b> Governments change the tax rate from a fixed date, but a company's financial year can start in any month. So a single year of profit can straddle two rates.</p><p><b>The fix:</b> assume profit is earned evenly through the year, split it by the number of months under each rate, and tax each slice at its own rate.</p>"
   },
   {
    "id": "c2-t6",
@@ -1120,15 +1141,36 @@
    "trap": "Applying the rates to accounting profit before the adjustments. Adjust first, then split."
   },
   {
+   "id": "c2-s03",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Selling an asset: why tax settles up",
+   "intro": "<p><b>The situation.</b> A company sells an asset it has been claiming tax depreciation (capital allowances) on. On the day of sale, two sets of records disagree about what the asset was worth:</p><ul><li><b>The accounts</b> say: its <b>carrying amount</b> = cost − accounting depreciation. Sale price − carrying amount gives a profit or loss on disposal, and that is already inside accounting profit.</li><li><b>The tax rules</b> say: its <b>TWDV</b> = cost − all capital allowances claimed so far.</li></ul><p><b>Why a settling-up is needed.</b> The yearly allowances were only an estimate of how much value the asset lost. The sale price reveals the real figure, so tax corrects its estimate now:</p><ul><li>Sold for <b>more</b> than TWDV → the company got too much relief → the excess is taxed back: a <b>balancing charge</b>.</li><li>Sold for <b>less</b> than TWDV → too little relief → the shortfall is given now: a <b>balancing allowance</b>.</li></ul><p><b>In the computation</b> you do two things: take out the accounting profit/loss on disposal (tax ignores it), then put in the tax version.</p>",
+   "body": "<p>The next card turns this into two steps you apply in the computation.</p>"
+  },
+  {
    "id": "c2-c07",
    "t": "c",
    "lo": [
     "C2b"
    ],
    "title": "Disposals: balancing allowance or charge",
-   "rule": "<span class=\"eq\">Accounting: P/L on disposal = proceeds − carrying amount  → reverse it\nTax:        proceeds − TWDV\n            > 0  balancing charge (add)\n            < 0  balancing allowance (deduct)</span>",
-   "body": "<p>No normal writing-down allowance in the year of sale; the balancing adjustment replaces it.</p><p><b>Lifetime identity:</b> Σ allowances − BC (+ BA) = cost − proceeds. Tax relief equals the real economic cost; only the timing moves.</p>",
-   "trap": "Comparing proceeds with the accounting carrying amount for the tax figure. Tax uses TWDV."
+   "rule": "<span class=\"eq\">1  Undo accounting P/L on disposal\n   profit → deduct\n   loss   → add back\n2  Tax result = proceeds − TWDV\n   &gt; 0  balancing charge → add\n   &lt; 0  balancing allowance\n        → deduct</span>",
+   "body": "<p>In the year of sale you don't claim the normal yearly writing-down allowance on that asset. The balancing adjustment takes its place.</p>",
+   "trap": "Comparing proceeds with the accounting carrying amount for the tax figure. Tax uses TWDV.",
+   "intro": "<p>You've sold an asset this year. Two things to change in the computation: remove the accounts' result on the sale, then add the tax result.</p>"
+  },
+  {
+   "id": "c2-s04",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Check: over an asset's life, relief = real cost",
+   "intro": "<p><b>Why this matters.</b> Capital allowances are a timing device. Each year's allowance is a guess; the balancing adjustment on sale corrects the total. So once an asset has been bought and sold, the company should have had tax relief equal to exactly what the asset cost it, net of what it got back.</p>",
+   "body": "<span class=\"eq\">Σ allowances − BC + BA\n   = cost − proceeds</span><p>Example: cost 100, allowances claimed 60, so TWDV = 40. Sold for 50 → balancing charge = 50 − 40 = 10. Net relief = 60 − 10 = 50 = 100 − 50 ✓. The balancing adjustment changes <i>when</i> relief is given, not how much in total.</p><p><b>Use it:</b> as a quick self-check on any disposal answer.</p>"
   },
   {
    "id": "c2-c08",
@@ -1571,6 +1613,15 @@
    "trap": "Giving the fixtures an allowance. The rules say none. Their depreciation still gets added back."
   },
   {
+   "id": "c2-s05",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Trading losses: why relief exists",
+   "intro": "<p><b>The situation.</b> Taxable profit can come out negative: a <b>trading loss</b>. There's no such thing as negative tax, so the tax for that year is simply nil.</p><p><b>Why that isn't the end of it.</b> Businesses have good and bad years. A company that makes 100 profit, then loses 100, has made nothing over the two years. Taxing the 100 profit and ignoring the loss would be unfair and would discourage risk-taking. So tax lets the loss reduce the taxable profit of <b>another</b> year. This is <b>loss relief</b>.</p><p><b>Where the loss can go</b> depends on the country, and the question always tells you:</p><ul><li><b>Carry back</b>: set against an earlier year's profit. The company gets a <i>refund</i> of tax already paid.</li><li><b>Carry forward</b>: set against future profits, which reduces future tax bills.</li></ul><p>The next card gives the full list of options and the two rules for applying them.</p>"
+  },
+  {
    "id": "c2-c09",
    "t": "c",
    "lo": [
@@ -1728,7 +1779,8 @@
    ],
    "title": "Terminal losses: carry back LIFO",
    "rule": "<p>When a business ceases, the final loss can be carried back (UK: 3 years). Use the <b>most recent year first</b>, each in full, then move back. Anything left after the limit is lost.</p>",
-   "trap": "Starting with the oldest year (FIFO). Terminal relief is LIFO."
+   "trap": "Starting with the oldest year (FIFO). Terminal relief is LIFO.",
+   "intro": "<p><b>When this comes up.</b> A business that stops trading has no future profits, so carrying its last loss forward is useless. Most countries therefore let that final (<b>terminal</b>) loss go back further than usual, to claim refunds of tax paid in recent years.</p>"
   },
   {
    "id": "c2-t12",
@@ -1815,6 +1867,15 @@
    ]
   },
   {
+   "id": "c2-s06",
+   "t": "c",
+   "lo": [
+    "C2c"
+   ],
+   "title": "Capital gains: a separate tax on selling investments",
+   "intro": "<p><b>Two kinds of profit.</b> So far, the profit has come from <b>trading</b>: selling goods or services, day in, day out. A company can also make a one-off profit by selling something it held as an investment or a long-term asset, such as shares in another company or a building. That profit is a <b>capital gain</b>.</p><p><b>Why it's taxed separately.</b> It isn't part of the trade, so it has its own rules: which costs can be deducted, sometimes a relief for inflation, and its own loss rules. In the UK, companies pay corporation tax on gains; individuals pay Capital Gains Tax.</p><p><b>Vocabulary:</b> the taxable amount is the <b>chargeable gain</b>. The tax on it is <b>capital tax</b>. Selling the asset is called a <b>disposal</b>.</p><p><b>The basic idea:</b> gain = what you got for it − what it cost you. The next card lists exactly which costs count.</p>"
+  },
+  {
    "id": "c2-c12",
    "t": "c",
    "lo": [
@@ -1835,7 +1896,8 @@
    "rule": "<span class=\"eq\">Indexation = Σ costᵢ × factor(from date of costᵢ to disposal)</span>",
    "body": "<p>Indexation strips out the inflationary part of a gain, so only the real gain is taxed. Purchase costs share the purchase date's factor; an extension uses its own date's factor.</p>",
    "trap": "Indexing the purchase price but not the purchase legal fees.",
-   "upd": "UK companies: indexation frozen at December 2017. Individuals: abolished in 2008. The exam can still give a factor for a hypothetical country."
+   "upd": "UK companies: indexation frozen at December 2017. Individuals: abolished in 2008. The exam can still give a factor for a hypothetical country.",
+   "intro": "<p><b>The problem it solves.</b> If you buy a building for 100 and sell it years later for 150, part of that 50 \"gain\" is just inflation: money is worth less, so prices rose anyway. Some countries don't want to tax that part. <b>Indexation</b> deducts the inflation element, worked out by applying an inflation factor (given in the question) to each cost.</p>"
   },
   {
    "id": "b038",
@@ -2772,7 +2834,8 @@
    ],
    "title": "Capital losses",
    "rule": "<p>Usually kept separate from trading. Possible reliefs: carry forward against future gains; carry back against earlier gains; offset against same-period trading income. <b>Most countries only allow carry forward against future gains.</b></p>",
-   "trap": "Carrying a capital loss back by analogy with trading losses."
+   "trap": "Carrying a capital loss back by analogy with trading losses.",
+   "intro": "<p><b>The situation.</b> A disposal can make a <b>capital loss</b> (sold for less than it cost, after allowable costs). Tax usually keeps capital losses in a separate bucket from trading losses, so they can only reduce capital gains, not trading profit.</p>"
   },
   {
    "id": "c2-t16a",
@@ -2962,7 +3025,8 @@
    "title": "Rollover relief",
    "rule": "<span class=\"eq\">Taxed now = min(gain, proceeds − amount reinvested)\nDeferred   = gain − taxed now</span>",
    "body": "<p>Reinvest the proceeds in a replacement business asset and the gain is postponed (not exempted) until the replacement is sold.</p>",
-   "trap": "Calling it an exemption. The gain is <b>postponed</b>; it reduces the base cost of the replacement."
+   "trap": "Calling it an exemption. The gain is <b>postponed</b>; it reduces the base cost of the replacement.",
+   "intro": "<p><b>The problem it solves.</b> A business sells its old factory at a gain and immediately buys a new one. It has no spare cash: the money went straight into the replacement. Taxing the gain now would hurt reinvestment. <b>Rollover relief</b> lets the business postpone the tax until the replacement is sold.</p><p>If only <i>part</i> of the proceeds is reinvested, the cash kept back is taxed now (but never more than the gain).</p>"
   },
   {
    "id": "c2-q02",
@@ -3099,6 +3163,15 @@
    ]
   },
   {
+   "id": "c2-s07",
+   "t": "c",
+   "lo": [
+    "C2b"
+   ],
+   "title": "Groups: why tax treats them specially",
+   "intro": "<p><b>What a group is.</b> When one company controls another, usually by owning more than 50% of its shares, they form a <b>group</b>: a <b>parent</b> and its <b>subsidiaries</b>.</p><p><b>The tension.</b> Legally each company is separate and pays its own tax. Economically the group is one business. Picture a group where one company makes 100 profit and another loses 100. Overall it made nothing, but taxed separately it pays tax on 100.</p><p><b>The fix:</b> many countries let a loss in one member reduce the profit of another. This is <b>group loss relief</b> (also called <b>tax consolidation</b>). Separately, gains rules let assets move inside the group without triggering a gain.</p>"
+  },
+  {
    "id": "c2-c16",
    "t": "c",
    "lo": [
@@ -3194,6 +3267,16 @@
    ]
   },
   {
+   "id": "c2-s08",
+   "t": "c",
+   "lo": [
+    "C2a",
+    "C2b"
+   ],
+   "title": "Dividends: the double-tax problem",
+   "intro": "<p><b>Interest vs dividends.</b> A company pays its lenders <b>interest</b> and its shareholders <b>dividends</b>. Interest is a cost of running the business, so it's deducted before profit. A dividend is a share-out of profit already made (an <b>appropriation</b> of profit), so it is <b>not</b> deducted for tax.</p><p><b>The problem.</b> The company pays tax on its profit. It pays a dividend out of what's left. The shareholder then pays personal tax on that dividend. The same profit has been taxed twice: <b>double taxation</b>.</p><p><b>Countries choose how much of that to undo.</b> The next card shows the four systems, from \"do nothing\" (classical) to \"give the shareholder full credit for the company's tax\" (imputation).</p>"
+  },
+  {
    "id": "c2-c17",
    "t": "c",
    "lo": [
@@ -3280,7 +3363,8 @@
    ],
    "title": "Interest v dividends: thin capitalisation",
    "rule": "<p>Interest is normally deductible; dividends are not. A group therefore prefers to fund a subsidiary with intra-group <b>debt</b> rather than shares.</p><p><b>Thin capitalisation rules</b> cap the deductible interest. The excess is treated as a dividend, so it isn't deductible.</p>",
-   "upd": "UK Corporate Interest Restriction (since 2017): net interest deduction generally capped at 30% of tax-EBITDA, with a £2m de minimis. Follows OECD BEPS Action 4."
+   "upd": "UK Corporate Interest Restriction (since 2017): net interest deduction generally capped at 30% of tax-EBITDA, with a £2m de minimis. Follows OECD BEPS Action 4.",
+   "intro": "<p><b>The loophole.</b> Because interest is deductible and dividends aren't, a parent funding a subsidiary has a tax reason to lend it the money rather than buy shares in it. The subsidiary's interest payments then cut its taxable profit. Countries limit how far this can go.</p>"
   },
   {
    "id": "c2-q05",
