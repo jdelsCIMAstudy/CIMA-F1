@@ -73,7 +73,7 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
 input[type=text],textarea,select{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 select{min-height:44px}
 textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
-.numrow{display:flex;align-items:center;gap:6px}.numrow span{font-weight:600}
+.numrow{display:flex;align-items:center;gap:6px}.numrow .pm{min-width:48px;font-size:20px;padding:6px 10px}.numrow span{font-weight:600}
 .mrow{margin-bottom:10px}.mrow .lbl{font-size:14px;margin-bottom:4px}
 .sol ol{padding-left:20px;margin:6px 0}.sol li{margin:4px 0}
 .prog{position:sticky;top:0;background:var(--bg);padding:6px 0 4px;z-index:2}
@@ -326,7 +326,7 @@ function renderQ(el, I, opts = {}) {
   const srcTag = `<span class="chip">${esc(q.src || 'Practice')}</span>${I.kind === 'num' ? '<span class="chip warn">Numbers changed</span>' : ''}${I.kind === 'flip' ? '<span class="chip warn">Logic flipped</span>' : ''}<span class="chip">${typeLabel[q.type]}</span>`;
   let h = `<div class="card"><div>${srcTag}</div><div class="qtext">${I.text}</div><div class="qin">`;
   if (q.type === 'mcq' || q.type === 'multi') I.opts.forEach((o, i) => { h += `<button class="opt" data-i="${i}">${q.type === 'multi' ? `<input type="checkbox" tabindex="-1">` : ''}<span class="k">${L(i)}</span><span>${o}</span></button>`; });
-  if (q.type === 'num') h += `<div class="numrow">${q.unit === '%' ? '' : `<span>${q.unit != null ? q.unit : '$'}</span>`}<input type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer">${q.unit === '%' ? '<span>%</span>' : ''}</div>`;
+  if (q.type === 'num') h += `<div class="numrow">${q.unit === '%' ? '' : `<span>${q.unit != null ? q.unit : '$'}</span>`}<input type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer">${q.unit === '%' ? '<span>%</span>' : ''}<button type="button" class="pm" aria-label="Make negative or positive">±</button></div>`;
   if (q.type === 'match') I.items.forEach((it, i) => { h += `<div class="mrow"><div class="lbl">${it}</div><select data-i="${i}"><option value="">Choose…</option>${I.choices.map((c, j) => `<option value="${j}">${c}</option>`).join('')}</select></div>`; });
   h += `</div>${opts.mock ? '' : `<div class="row end"><button class="pri sub">Submit</button></div>`}<div class="fb"></div>${opts.nocalc ? '' : `<details class="calcwrap" ${q.type === 'num' ? 'open' : ''}><summary>🧮 Calculator</summary><div class="calc"></div></details>`}</div>`;
   el.innerHTML = h;
@@ -342,6 +342,8 @@ function renderQ(el, I, opts = {}) {
   let locked = false;
   optEls.forEach((b, i) => b.onclick = () => { if (locked) return; if (q.type === 'mcq') resp = i; else { resp = resp.includes(i) ? resp.filter(x => x !== i) : resp.concat(i); } paint(); changed(); });
   if (inp) inp.oninput = () => { resp = inp.value; changed(); };
+  const pm = el.querySelector('.pm');
+  if (pm) pm.onclick = () => { if (locked || inp.disabled) return; const v = inp.value.trim(); inp.value = /^[-−(]/.test(v) ? v.replace(/^[-−]|^\((.*)\)$/, '$1') : '-' + v; resp = inp.value; changed(); };
   sels.forEach((s, i) => s.onchange = () => { resp = resp.slice(); resp[i] = s.value === '' ? null : +s.value; changed(); });
   paint();
   const cw = el.querySelector('.calc'); if (cw) document.getElementById('calcbtn').classList.add('hide');
@@ -350,7 +352,7 @@ function renderQ(el, I, opts = {}) {
   if (sub) sub.onclick = () => {
     const empty = resp == null || resp === '' || (Array.isArray(resp) && (q.type === 'multi' ? !resp.length : resp.some(x => x == null)));
     if (empty) { el.querySelector('.fb').innerHTML = '<div class="box trap">Answer first, then submit.</div>'; return; }
-    locked = true; sub.remove(); if (inp) inp.disabled = true; sels.forEach(s => s.disabled = true);
+    locked = true; sub.remove(); if (inp) inp.disabled = true; if (pm) pm.disabled = true; sels.forEach(s => s.disabled = true);
     const ok = grade(I, resp);
     record(I.base.id, ok);
     showFeedback(el, I, resp, ok);
@@ -518,7 +520,7 @@ function vMockRun() {
   const slot = document.getElementById('slot');
   if (M.each) {
     const done = M.res[M.i];
-    if (done) { renderQ(slot, I, { mock: true, prev: done.r }); slot.querySelectorAll('button.opt,input,select').forEach(e => { e.disabled = true; }); showFeedback(slot, I, done.r, done.ok); }
+    if (done) { renderQ(slot, I, { mock: true, prev: done.r }); slot.querySelectorAll('button.opt,button.pm,input,select').forEach(e => { e.disabled = true; }); showFeedback(slot, I, done.r, done.ok); }
     else { const hq = renderQ(slot, I, { onDone: ok => { M.res[M.i] = { ok, r: hq.resp }; M.resp[M.i] = hq.resp; const nx = document.getElementById('nx'); if (nx) nx.classList.add('pri'); else document.getElementById('end').classList.add('pri'); cnt(); } }); }
   } else renderQ(slot, I, { mock: true, prev: M.resp[M.i], onChange: r => { M.resp[M.i] = r; cnt(); } });
   const cnt = () => { const u = M.list.filter((J, i) => M.each ? !M.res[i] : isEmpty(J, M.resp[i])).length; document.getElementById('unans').textContent = u ? `${u} unanswered` : 'All answered'; };
@@ -555,7 +557,7 @@ function finishMock() {
     const stem = plain(x.I.text);
     d.innerHTML = `<summary><b>${x.ok ? '✓' : '✗'} Q${i + 1}</b> <span class="mute">${esc(x.I.q.src || '')}</span><div class="stem">${esc(stem.length > 150 ? stem.slice(0, 147) + '…' : stem)}</div><div class="aline"><span class="mute">Your answer:</span> ${respText(x.I, x.r)}</div>${x.ok ? '' : `<div class="aline"><span class="mute">Correct:</span> <b>${ansText(x.I)}</b></div>`}</summary><div class="slot"></div>`;
     rv.appendChild(d);
-    d.addEventListener('toggle', () => { const sl = d.querySelector('.slot'); if (d.open && !sl.innerHTML) { renderQ(sl, x.I, { mock: true, prev: x.r }); sl.querySelectorAll('button.opt,input,select').forEach(e => { e.disabled = true; }); showFeedback(sl, x.I, x.r, x.ok); } });
+    d.addEventListener('toggle', () => { const sl = d.querySelector('.slot'); if (d.open && !sl.innerHTML) { renderQ(sl, x.I, { mock: true, prev: x.r }); sl.querySelectorAll('button.opt,button.pm,input,select').forEach(e => { e.disabled = true; }); showFeedback(sl, x.I, x.r, x.ok); } });
   });
   window.scrollTo(0, 0);
 }
