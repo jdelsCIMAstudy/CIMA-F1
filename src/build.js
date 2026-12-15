@@ -7,8 +7,8 @@
 // To add a chapter: write content/chN.js, add it to CHAPTERS, remove it from PENDING, rebuild, run test_app.py.
 const fs = require('fs');
 const path = require('path');
-const CHAPTERS = process.env.CH ? process.env.CH.split(',') : ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'];
-const PENDING = ['7 Conceptual framework', '8 Single entity accounts', '9 IAS 16 and IAS 36', '10 IFRS 5', '11 IFRS 16', '12 IAS 2 and IAS 10', '13 IAS 7', '14 Short-term finance', '15 Working capital', '16 Receivables and payables', '17 Inventory control', '18 Cash control'];
+const CHAPTERS = process.env.CH ? process.env.CH.split(',') : ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'];
+const PENDING = ['10 IFRS 5', '11 IFRS 16', '12 IAS 2 and IAS 10', '13 IAS 7', '14 Short-term finance', '15 Working capital', '16 Receivables and payables', '17 Inventory control', '18 Cash control'];
 
 const outcomes = {
   A1a: 'Identify the major regulators', A1b: 'Describe what regulators do', A1c: 'Explain why they regulate financial reporting',
@@ -49,11 +49,16 @@ const chapters = CHAPTERS.map(n => {
 const WORKED = fs.existsSync(path.join(__dirname, 'content', 'worked.js')) ? require('./content/worked.js') : {};
 const usedW = new Set();
 chapters.forEach(ch => ch.items.forEach(it => { if (it.t === 'c' && WORKED[it.id]) { it.ex = WORKED[it.id]; usedW.add(it.id); } }));
+// extra logic-flipped versions live in content/alts.js, keyed by question id
+const ALTS = fs.existsSync(path.join(__dirname, 'content', 'alts.js')) ? require('./content/alts.js') : {};
+const usedA = new Set();
+chapters.forEach(ch => ch.items.forEach(it => { if (it.t === 'q' && ALTS[it.id]) { it.alt = (it.alt || []).concat(ALTS[it.id]); usedA.add(it.id); } }));
 const glossary = fs.existsSync(path.join(__dirname, 'content', 'glossary.js')) ? require('./content/glossary.js') : [];
 
 // integrity checks
 const ids = new Set(); const errs = [];
 Object.keys(WORKED).forEach(k => { if (!usedW.has(k) && !process.env.CH) errs.push('worked.js: no card ' + k); });
+Object.keys(ALTS).forEach(k => { if (!usedA.has(k) && !process.env.CH) errs.push('alts.js: no question ' + k); });
 chapters.forEach(ch => ch.items.forEach(it => { if (it.ex && !it.ex.q) errs.push(it.id + ' worked example not in Q&A format (add to content/worked.js)'); if (it.ex && it.ex.q) it.ex.steps.forEach((st, i) => { if (!st.d || !st.w) errs.push(it.id + ' step ' + (i + 1) + ' needs d and w'); }); }));
 chapters.forEach(ch => ch.items.forEach(it => {
   if (ids.has(it.id)) errs.push('Duplicate id ' + it.id); ids.add(it.id);

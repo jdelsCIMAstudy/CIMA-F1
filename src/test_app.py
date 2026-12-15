@@ -41,9 +41,9 @@ CHECK_JS = """(args) => {
    if (I.kind === 'num') out.nums++; if (I.kind === 'flip') out.flips++; out.variants++;
    const t = [I.text, ...(I.opts||[]), ...(I.items||[]), ...I.sol, I.trap].join(' || ');
    if (bad(t)) { out.errors.push(q.id + ' variant unresolved: ' + t.slice(0, 400)); break; }
-   if (I.opts && (q.type==='mcq'||q.type==='multi')) {
+   if (I.opts && (I.q.type==='mcq'||I.q.type==='multi')) {
      if (new Set(I.opts).size !== I.opts.length) { out.errors.push(q.id + ' dup opts ' + JSON.stringify(I.opts)); break; }
-     const as = q.type==='mcq' ? [I.a] : I.a;
+     const as = I.q.type==='mcq' ? [I.a] : I.a;
      if (!as.every(x => Number.isInteger(x) && x >= 0 && x < I.opts.length)) { out.errors.push(q.id + ' bad a ' + JSON.stringify(I.a)); break; }
    }
    if (I.q.type === 'match' && I.a.some(x => x == null || x < 0 || x >= I.choices.length)) { out.errors.push(q.id + ' variant match a'); break; }

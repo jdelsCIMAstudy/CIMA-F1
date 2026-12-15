@@ -25,16 +25,16 @@ Variants come from `v` (ranges `[min,max,step]` or `[[list]]`), `d` (derived val
 Item ids are the keys for saved progress. Never rename them.
 
 ## Coverage so far
-Chapters 1–6 built. Test Yourself bank done: 001–068, 077–093, 195, 240–242, 302–325. Objective kit done: Q1–91, 95, 96, 99, 106, 110–114, 117, 119, 121, 124–132, 136–139.
+Chapters 1–9 built. Test Yourself bank done: 001–068, 077–093, 166–231, 240–242, 302–325. Objective kit done: Q1–139, 147–163, 173–177, 183, 184, 187, 190–194.
+`content/alts.js` holds extra logic-flipped versions for Ch7–9, keyed by question id.
+
+IFRS 18 is the main version in Ch8: CIMA examines it in objective tests from January 2027 (aicpa-cima.com/resources/download/cgma-syllabus-update). Ch13 (IAS 7) must follow suit: indirect method starts from operating profit, interest and dividends paid are financing, interest and dividends received are investing.
 
 Still to do, by chapter:
-- Ch7 Conceptual Framework: bank 166–194, 196–201; objective 92–94, 97, 98, 100–105, 107–109, 115, 116, 118, 120, 122, 123, 133–135
-- Ch8 Single entity accounts (IAS 1 / SOCIE): bank 202–209; objective 173–177
-- Ch9 IAS 16 / IAS 36: bank 210–231; objective 147–162, 183, 184, 187, 190–194
 - Ch10 IFRS 5: bank 094–102; objective 172, 178, 179, 181, 188
 - Ch11 IFRS 16: bank 103–130; objective 195–205
 - Ch12 IAS 2 / IAS 10: bank 069–076, 243, 244; objective 164–171, 180
-- Ch13 IAS 7: bank 131–165; objective 140–146, 163, 182, 185, 186, 189
+- Ch13 IAS 7: bank 131–165; objective 140–146, 182, 185, 186, 189
 - Ch14–18 working capital and short-term finance: bank 232–239, 245–301; objective 206–253
 
 ## Hosting (iPhone home-screen app)

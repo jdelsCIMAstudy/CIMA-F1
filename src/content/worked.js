@@ -402,4 +402,220 @@ module.exports = {
   ],
   pattern: 'Check four things: chair/CEO split, board balance and independence, who sets pay, and whether the committees exist.',
 },
+
+/* ---------------- Chapter 7 ---------------- */
+'c7-c07': {
+  title: 'Sale or loan?',
+  q: UL(['Marlow Co “sells” a warehouse to a bank for <b>$500,000</b>', 'It must buy the warehouse back in one year for <b>$540,000</b>', 'Marlow keeps using the warehouse all year']),
+  req: 'How should Marlow report this, and what is the cost for the year?',
+  steps: [
+    { d: 'Legal form: a <b>sale</b>, then a purchase', w: 'That is what the contracts say.' },
+    { d: 'Substance: a <b>secured loan</b> of $500,000', w: 'Marlow gets cash now, must pay it back and never stops using the building. The warehouse is just security.' },
+    { d: 'Keep the warehouse as an asset; show a <b>$500,000 liability</b>', w: 'Faithful representation means reporting what really happened.' },
+    { d: 'Interest = 540,000 − 500,000 = <b>$40,000</b> (8%)', w: 'The extra paid to get it back is the cost of borrowing.' },
+  ],
+  pattern: 'Ask “what does the contract say?” then “who uses it, and who bears the risk?” If the answers differ, report the second.',
+},
+'c7-c10': {
+  title: 'Accruals: which year does the cost belong to?',
+  q: UL(['Year end: <b>31 December 20X4</b>', 'On 1 October 20X4 a company pays <b>$12,000</b> for 12 months of insurance', 'It has used <b>$900</b> of electricity in December that hasn’t been billed']),
+  req: 'What goes in 20X4 profit or loss, and what goes in the statement of financial position?',
+  steps: [
+    { d: 'Insurance expense = 12,000 × 3/12 = <b>$3,000</b>', w: 'Only October to December belongs to 20X4.' },
+    { d: 'Prepayment (asset) = 12,000 − 3,000 = <b>$9,000</b>', w: 'Nine months of cover are still owed to the company.' },
+    { d: 'Electricity expense and accrual (liability) = <b>$900</b>', w: 'It was used in 20X4, so it is a 20X4 cost even without a bill.' },
+    { d: 'Total 20X4 expense = <b>$3,900</b>', w: 'Cash paid was $12,000. The expense follows use, not payment.' },
+  ],
+  pattern: 'Expense = what was used this year. Paid but unused = asset. Used but unpaid = liability.',
+},
+'c7-c13': {
+  title: 'Finding profit from the change in equity',
+  q: UL(['Opening: assets <b>$300,000</b>, liabilities <b>$120,000</b>', 'Closing: assets <b>$390,000</b>, liabilities <b>$140,000</b>', 'During the year: shares issued for <b>$25,000</b>, dividends paid <b>$15,000</b>']),
+  req: 'Calculate profit for the year (there is no other comprehensive income).',
+  steps: [
+    { d: 'Opening equity = 300 − 120 = <b>180</b>; closing = 390 − 140 = <b>250</b> ($000)', w: 'Equity is always the residual: assets − liabilities.' },
+    { d: 'Change = <b>+70</b>', w: 'This mixes trading with dealings with the owners, so it isn’t profit yet.' },
+    { d: 'Profit = 70 − 25 + 15 = <b>$60,000</b>', w: 'Take out money owners put in (not income). Add back money paid to them (not an expense).' },
+  ],
+  pattern: 'Profit = ΔEquity − contributions + distributions.',
+},
+'c7-c17': {
+  title: 'Same machine, different profit',
+  q: UL(['Firm A bought a machine in 20X1 for <b>$40,000</b>', 'Firm B bought an identical one in 20X4 for <b>$50,000</b>', 'Both last 10 years from purchase, with no residual value, straight line']),
+  req: 'Compare annual depreciation, and carrying amounts at the end of 20X5 (A has had 5 years, B has had 2).',
+  steps: [
+    { d: 'A: 40,000 ÷ 10 = <b>4,000</b> a year. B: 50,000 ÷ 10 = <b>5,000</b> a year', w: 'The machines do identical work, but A reports $1,000 more profit each year.' },
+    { d: 'A: 40,000 − 5 × 4,000 = <b>20,000</b>. B: 50,000 − 2 × 5,000 = <b>40,000</b>', w: 'A’s assets look much smaller, partly because it bought at an older, lower price.' },
+    { d: 'A’s return on capital looks <b>better</b>', w: 'Higher profit over lower assets. A isn’t run better. It just bought earlier.' },
+  ],
+  pattern: 'In rising prices, older assets make profit look higher and capital lower. Be careful comparing ratios between firms.',
+},
+'c7-c19': {
+  title: 'Mugs: two answers for profit',
+  q: UL(['Start with <b>$2,000</b>; buy <b>200 mugs</b> at <b>$10</b>', 'Sell all of them for <b>$2,700</b>', 'Mugs now cost <b>$12</b> each to buy']),
+  req: 'Calculate profit under financial and physical capital maintenance.',
+  steps: [
+    { d: 'Financial: 2,700 − 2,000 = <b>$700</b>', w: 'You keep your opening money intact. Everything above $2,000 is profit.' },
+    { d: 'Physical: cost to restock = 200 × 12 = <b>$2,400</b>', w: 'You must be able to buy 200 mugs again before calling anything profit.' },
+    { d: 'Physical: 2,700 − 2,400 = <b>$300</b>', w: 'The $400 difference is the rise in mug prices: 200 × $2.' },
+  ],
+  pattern: 'Financial: deduct what it cost. Physical: deduct what it costs to replace.',
+},
+
+/* ---------------- Chapter 8 ---------------- */
+'c8-c06': {
+  title: 'Splitting a loan',
+  q: UL(['Year end: <b>31 March 20X5</b>', 'Bank loan outstanding: <b>$420,000</b>', 'Repayable <b>$35,000</b> every six months, next payment <b>30 June 20X5</b>']),
+  req: 'Split the loan into current and non-current (ignore interest).',
+  steps: [
+    { d: 'Payments within 12 months: 30 June 20X5 and 31 December 20X5', w: 'Look only at the 12 months to 31 March 20X6. The one after falls on 30 June 20X6.' },
+    { d: 'Current = 2 × 35,000 = <b>$70,000</b>', w: 'This is what must be paid soon.' },
+    { d: 'Non-current = 420,000 − 70,000 = <b>$350,000</b>', w: 'Everything else.' },
+  ],
+  pattern: 'List the payment dates inside 12 months, add them up for current, and the rest is non-current.',
+},
+'c8-c09': {
+  title: 'Build the IFRS 18 statement',
+  q: UL(['Revenue <b>700</b>; cost of sales <b>410</b>; distribution and admin <b>150</b>', 'Loss on selling a van <b>6</b>', 'Dividends received from investments <b>14</b>', 'Loan interest <b>22</b>; lease interest <b>4</b>', 'Income tax <b>30</b> (all $000)']),
+  req: 'Calculate the three required totals: operating profit, profit before financing and income taxes, and profit for the year.',
+  steps: [
+    { d: 'Operating profit = 700 − 410 − 150 − 6 = <b>134</b>', w: 'The van was used in the business, so the loss on it is operating.' },
+    { d: 'Profit before financing and income taxes = 134 + 14 = <b>148</b>', w: 'Add investing items: returns earned separately from the main business.' },
+    { d: 'Profit before tax = 148 − 22 − 4 = <b>122</b>', w: 'Both kinds of interest are the cost of raising finance.' },
+    { d: 'Profit for the year = 122 − 30 = <b>92</b>', w: 'The same profit you’d have got under IAS 1. Only the stopping points are new.' },
+  ],
+  pattern: 'Sort every item into operating, investing, financing or tax first. Then add down.',
+},
+'c8-c16': {
+  title: 'Pine Co: full statement of changes in equity',
+  q: UL(['1 January 20X2: share capital <b>$200,000</b> ($0.50 shares), share premium <b>$30,000</b>, retained earnings <b>$410,000</b>', 'Issues <b>100,000</b> shares at <b>$1.30</b>', 'Profit after tax <b>$95,000</b>', 'Land revalued up by <b>$40,000</b>', 'Dividend of <b>$0.05</b> per share on all shares in issue at the year end']),
+  req: 'Prepare the closing balance for each part of equity, and the total.',
+  steps: [
+    { d: 'Share capital: 200 + 100 × 0.50 = <b>250</b>', w: 'Only the nominal value goes here. ($000 throughout)' },
+    { d: 'Share premium: 30 + 100 × 0.80 = <b>110</b>', w: 'The other $0.80 of each $1.30.' },
+    { d: 'Revaluation surplus: 0 + 40 = <b>40</b>', w: 'The gain went through OCI, not profit.' },
+    { d: 'Dividend: (200 ÷ 0.50 + 100) × 0.05 = 500 × 0.05 = <b>25</b>', w: 'There were 400,000 shares before the issue, not 200,000.' },
+    { d: 'Retained earnings: 410 + 95 − 25 = <b>480</b>', w: 'Profit in, dividend out.' },
+    { d: 'Total = 250 + 110 + 40 + 480 = <b>$880,000</b>', w: 'Check: opening 640 + shares 130 + profit 95 + gain 40 − dividend 25 = 880 ✓' },
+  ],
+  pattern: 'Work down one column at a time, then check the total using opening + issues + TCI − dividends.',
+},
+
+/* ---------------- Chapter 9 ---------------- */
+'c9-c03': {
+  title: 'Cost of a printing press',
+  q: UL(['List price <b>$80,000</b>, less <b>10%</b> trade discount', 'Non-refundable import duty <b>$3,200</b>', 'Delivery <b>$1,800</b>; installation <b>$4,000</b>, including <b>$500</b> to repair damage the installers caused', 'Operator training <b>$2,500</b>', 'Recoverable VAT <b>$14,400</b>']),
+  req: 'Calculate the cost to capitalise.',
+  steps: [
+    { d: 'Price: 80,000 × 90% = <b>72,000</b>', w: 'Cost is what was paid, so the trade discount comes off.' },
+    { d: 'Add duty 3,200 and delivery 1,800', w: 'The press couldn’t be used without them.' },
+    { d: 'Add installation: 4,000 − 500 = <b>3,500</b>', w: 'Repairing avoidable damage is abnormal waste: expense it.' },
+    { d: 'Leave out training and VAT', w: 'Training is always an expense. The VAT will be refunded.' },
+    { d: 'Cost = 72,000 + 3,200 + 1,800 + 3,500 = <b>$80,500</b>', w: 'The $3,000 of training and repairs goes to profit or loss.' },
+  ],
+  pattern: 'For each item ask: was it needed to get the asset in place and ready? If yes, and you can’t get it back, include it.',
+},
+'c9-c04': {
+  title: 'Quarry plant with a clean-up duty',
+  q: UL(['Plant cost <b>$2,000,000</b>, life <b>5 years</b>, straight line, no residual value', 'Legal duty to restore the site in 5 years: <b>$600,000</b>', 'Discount rate <b>8%</b>; year 5 factor <b>0.681</b>']),
+  req: 'Calculate the initial cost, annual depreciation and year 1 finance cost.',
+  steps: [
+    { d: 'PV of restoration = 600,000 × 0.681 = <b>408,600</b>', w: 'It is paid in five years, so today’s value is lower.' },
+    { d: 'Cost = 2,000,000 + 408,600 = <b>$2,408,600</b>', w: 'The duty is part of the price of having the plant. The other side is a provision of 408,600.' },
+    { d: 'Depreciation = 2,408,600 ÷ 5 = <b>$481,720</b>', w: 'Spread the whole cost, restoration included.' },
+    { d: 'Year 1 finance cost = 408,600 × 8% = <b>$32,688</b>', w: 'The provision grows towards 600,000 as payment gets closer. This doesn’t affect the asset.' },
+  ],
+  pattern: 'Discount, add to cost, depreciate the total. Interest on the provision is separate.',
+},
+'c9-c06': {
+  title: 'One van, three methods',
+  q: UL(['Van cost <b>$30,000</b>, residual value <b>$6,000</b>, life <b>4 years</b>', 'Reducing balance rate: <b>33%</b>', 'Expected total distance <b>120,000 km</b>; year 1 <b>40,000 km</b>']),
+  req: 'Calculate year 1 depreciation under each method.',
+  steps: [
+    { d: 'Straight line: (30,000 − 6,000) ÷ 4 = <b>$6,000</b>', w: 'Same amount every year.' },
+    { d: 'Reducing balance: 30,000 × 33% = <b>$9,900</b>', w: 'Don’t deduct residual value. The percentage was chosen to arrive near it.' },
+    { d: 'Units: 24,000 × 40,000 ÷ 120,000 = <b>$8,000</b>', w: 'A third of the distance, so a third of the depreciable amount.' },
+  ],
+  pattern: 'Residual value comes off for straight line and units of production, never for reducing balance.',
+},
+'c9-c07': {
+  title: 'Shorter life than expected',
+  q: UL(['Bought 1 January 20X1 for <b>$90,000</b>, residual value <b>$6,000</b>, life <b>12 years</b>, straight line', 'On 1 January 20X5 the <b>remaining</b> life is reassessed as <b>5 years</b>', 'Residual value is unchanged']),
+  req: 'Calculate the annual charge from 20X5.',
+  steps: [
+    { d: 'Old charge = (90,000 − 6,000) ÷ 12 = <b>7,000</b>', w: 'Needed to find where the asset stands today.' },
+    { d: 'CA at 1 January 20X5 = 90,000 − 4 × 7,000 = <b>62,000</b>', w: 'Four full years: 20X1 to 20X4. These years are not changed.' },
+    { d: 'New charge = (62,000 − 6,000) ÷ 5 = <b>$11,200</b>', w: 'Spread what’s left over what’s left.' },
+  ],
+  pattern: 'CA at the change − residual, ÷ remaining life. The same steps work for a change of method.',
+},
+'c9-c09': {
+  title: 'Building revalued upwards',
+  q: UL(['Building cost <b>$400,000</b> on 1 January 20X1, life <b>40 years</b>, no residual value', 'Revalued to <b>$468,000</b> on 31 December 20X4', 'Life unchanged']),
+  req: 'Calculate the surplus, give the journal and find the new depreciation.',
+  steps: [
+    { d: 'Depreciation to date = 400,000 ÷ 40 × 4 = <b>40,000</b>; CA = <b>360,000</b>', w: '20X1 to 20X4 is four years.' },
+    { d: 'Surplus = 468,000 − 360,000 = <b>$108,000</b>', w: 'Measured from carrying amount, not cost. It goes to OCI.' },
+    { d: 'Dr Building 68,000; Dr Accumulated depreciation 40,000; Cr Revaluation surplus 108,000', w: 'Cost goes up to the new value, old depreciation is wiped out, and the two add up to the surplus.' },
+    { d: 'New depreciation = 468,000 ÷ 36 = <b>$13,000</b> a year', w: '36 years are left, not 40.' },
+  ],
+  pattern: 'CA first, then new value − CA, then new value ÷ remaining life.',
+},
+'c9-c10': {
+  title: 'How much to transfer each year?',
+  q: UL(['Building cost <b>$400,000</b>, originally depreciated at <b>$10,000</b> a year', 'After revaluation to $468,000 with 36 years left, depreciation is <b>$13,000</b> a year', 'Revaluation surplus <b>$108,000</b>', 'The company makes the annual transfer']),
+  req: 'Calculate the surplus four years after the revaluation.',
+  steps: [
+    { d: 'Excess = 13,000 − 10,000 = <b>3,000</b> a year', w: 'The extra depreciation caused by revaluing. Check: 108,000 ÷ 36 = 3,000 ✓' },
+    { d: 'Four years = <b>12,000</b>', w: 'Moved to retained earnings through the SOCIE.' },
+    { d: 'Surplus = 108,000 − 12,000 = <b>$96,000</b>', w: 'After all 36 years it would reach zero, at the same time as the building.' },
+  ],
+  pattern: 'Excess = new − old depreciation = surplus ÷ remaining life. Multiply by the number of years.',
+},
+'c9-c11': {
+  title: 'The same building falls in value',
+  q: UL(['Carrying amount now <b>$416,000</b>', 'Revaluation surplus on this building <b>$96,000</b>', 'New valuation <b>$300,000</b>']),
+  req: 'Where does the fall go?',
+  steps: [
+    { d: 'Fall = 416,000 − 300,000 = <b>116,000</b>', w: 'Always from carrying amount on the date.' },
+    { d: 'First <b>$96,000</b> → revaluation surplus (OCI)', w: 'Use up this asset’s cushion. The surplus is now zero.' },
+    { d: 'Remaining <b>$20,000</b> → profit or loss', w: 'There is no surplus left, so the rest is an expense.' },
+  ],
+  pattern: 'min(fall, surplus) to OCI. Anything left over to profit or loss.',
+},
+'c9-c12': {
+  title: 'Selling a revalued building',
+  q: UL(['Carrying amount at the date of sale <b>$416,000</b>', 'Revaluation surplus <b>$96,000</b>', 'Sold for <b>$450,000</b>, with selling costs of <b>$9,000</b>']),
+  req: 'Calculate the gain in profit or loss, and say what happens to the surplus.',
+  steps: [
+    { d: 'Net proceeds = 450,000 − 9,000 = <b>441,000</b>', w: 'Selling costs reduce what you get.' },
+    { d: 'Gain = 441,000 − 416,000 = <b>$25,000</b> → profit or loss', w: 'Compare with the revalued carrying amount, not original cost.' },
+    { d: '<b>$96,000</b> → retained earnings, in the SOCIE', w: 'It’s now realised, but it was already reported in OCI. Putting it in profit would report it twice.' },
+  ],
+  pattern: 'Gain = net proceeds − CA. The surplus goes straight to retained earnings.',
+},
+'c9-c14': {
+  title: 'Damaged machine',
+  q: UL(['Carrying amount <b>$120,000</b>', 'Could be sold for <b>$78,000</b>, with disposal costs of <b>$3,000</b>', 'If kept, it will bring in <b>$40,000</b> at the end of each of the next two years, then nothing', 'Discount rate <b>10%</b>; factors <b>0.909</b> and <b>0.826</b>']),
+  req: 'Calculate the impairment loss.',
+  steps: [
+    { d: 'FVLCD = 78,000 − 3,000 = <b>75,000</b>', w: 'What you’d clear by selling.' },
+    { d: 'VIU = 40,000 × (0.909 + 0.826) = <b>69,400</b>', w: 'What keeping it is worth today.' },
+    { d: 'RA = higher = <b>75,000</b>', w: 'A sensible owner would sell.' },
+    { d: 'Loss = 120,000 − 75,000 = <b>$45,000</b>', w: 'CA can’t be more than you can recover.' },
+  ],
+  pattern: 'Work out both values, take the higher, compare with CA.',
+},
+'c9-c17': {
+  title: 'Bakery: sharing out the loss',
+  q: UL(['Unit contains goodwill <b>$30,000</b>, shop <b>$180,000</b>, ovens <b>$60,000</b>', 'Recoverable amount of the unit <b>$200,000</b>']),
+  req: 'Allocate the impairment loss.',
+  steps: [
+    { d: 'CA = 30 + 180 + 60 = 270. Loss = 270 − 200 = <b>70</b> ($000)', w: 'Test the unit as a whole.' },
+    { d: 'Goodwill: <b>−30</b>, now 0. Left to share: 40', w: 'Goodwill always goes first.' },
+    { d: 'Shop: 40 × 180/240 = <b>−30</b>, now 150', w: 'Share by carrying amount, without goodwill.' },
+    { d: 'Ovens: 40 × 60/240 = <b>−10</b>, now 50', w: 'Check: 0 + 150 + 50 = 200 ✓' },
+  ],
+  pattern: 'Total loss → goodwill → the rest pro rata. The new total must equal the recoverable amount.',
+},
 };
