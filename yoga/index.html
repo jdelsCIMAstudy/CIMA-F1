@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily yoga practice</title>
+<meta name="claude:search" content="A yoga philosophy study app with a short guided daily practice: breathing, call-and-response Sanskrit chanting, a teaching, a letting-go exercise and a seated timer. It also has a 40-day theory path, lessons with quizzes and spaced review, a glossary, and Spotify links. Lotus pink and plum with a lotus that opens and closes with the breath. Also a sadhana, mantra or meditation app.">
+<meta name="theme-color" content="#6b1546">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yoga">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:"Mukta";font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(fonts/mukta-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:"Tiro Devanagari Sanskrit";font-weight:400;font-display:swap;src:url(fonts/tiro-devanagari-sanskrit-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F}
+@font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(fonts/mukta-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Mukta";font-weight:600;font-display:swap;src:url(fonts/mukta-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(fonts/mukta-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Tiro Devanagari Sanskrit";font-weight:400;font-display:swap;src:url(fonts/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(fonts/mukta-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:"Tiro Devanagari Sanskrit";font-weight:400;font-display:swap;src:url(fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+
+:root{color-scheme:light dark;--bg:light-dark(#fde8ec,#210b1c);--ink:light-dark(#3a0d2b,#fbe3ea);--mute:light-dark(#7a4365,#d0a0ba);--card:light-dark(#fff8f9,#32142b);--line:light-dark(#efc3cf,#55284a);--plum:light-dark(#6b1546,#8d2460);--gold:#ffb52e;--rose:light-dark(#e0527f,#f07a9f);--ok:light-dark(#d9efdc,#1d3b2b);--no:light-dark(#ffdcd2,#54231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+main{max-width:720px;margin:auto;padding:0 16px}
+h1,h2,h3{font-family:"Tiro Devanagari Sanskrit",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:36px}h2{font-size:28px;margin:28px 0 10px}h3{font-size:21px;margin:0 0 6px}p{margin:0 0 12px}
+small,.mute{color:var(--mute);font-size:15px}
+button,.btn{font:600 16px/1.2 Mukta,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--gold);border-color:var(--gold);color:#3a0d2b}
+button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:0 0 14px}
+textarea,input{font:17px/1.5 Mukta,system-ui,sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--plum);color:#fff;text-align:center;padding:26px 16px 0;overflow:hidden}
+.hero p{max-width:34em;margin:8px auto 0;color:#ffdbe6}
+.lotus{display:block;width:min(100%,420px);margin:6px auto 0;overflow:visible}
+.lotus g.pt{transform-origin:200px 206px;transition:transform 1.2s ease-in-out}
+</style>
+<header class="hero" id="hero">
+<h1 id="htitle">Daily practice</h1><p id="hsub">A few quiet minutes. Stop whenever you like.</p>
+<svg class="lotus" viewBox="0 0 400 240" role="img" aria-label="A lotus on water">
+<circle cx="200" cy="112" r="88" fill="#ffb52e"/>
+<g id="petals"></g>
+<path d="M-1200 206H0Q100 196 200 206 T400 206H1600V242H-1200Z" fill="#3f0a2c"/>
+<path d="M120 220h160M150 230h100" stroke="#ffb52e" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<text id="ltxt" x="200" y="232" text-anchor="middle" fill="#fff" font-size="20" font-family="Mukta,sans-serif"></text>
+</svg>
+</header>
+<style>
+.steps{display:flex;gap:6px;margin:16px 0}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.d{background:var(--rose)}
+.list button{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;border-radius:16px;margin-bottom:10px;padding:14px 16px}
+.list button span:last-child{color:var(--mute);font-weight:400;flex:none}
+.pt2{border-top:1px solid var(--line)}.pt2 summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer}.pt2 summary span{color:var(--mute)}
+.dev{font:30px/1.4 "Tiro Devanagari Sanskrit",serif;margin:0}
+.syl{display:flex;flex-wrap:wrap;gap:6px 4px;margin:8px 0}
+.syl b{font-size:22px;padding:2px 8px;border-radius:10px;font-weight:600}
+.syl b.lit{background:var(--gold);color:#3a0d2b}
+.ln{padding:10px 0;border-top:1px solid var(--line)}.ln:first-of-type{border:0}
+#phase{font-size:20px;font-weight:700;min-height:32px}
+.opt{display:block;width:100%;text-align:left;border-radius:14px;margin-bottom:8px;font-weight:400;line-height:1.4}
+.opt.r{background:var(--ok)}.opt.w{background:var(--no)}
+.q{border-radius:14px;padding:12px 14px;background:var(--bg);margin:12px 0}
+a.song{display:block;color:inherit;text-decoration:none;padding:14px 0;border-top:1px solid var(--line)}a.song b{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}a.song span{display:block;color:var(--mute);font-size:15px}
+dt{font-weight:700;margin-top:12px}dd{margin:0}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:720px;margin:auto}nav a{flex:1;text-align:center;padding:16px 2px;color:var(--mute);text-decoration:none;font-weight:600}nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--rose)}
+.clock{font:56px/1 "Tiro Devanagari Sanskrit",serif;text-align:center;margin:18px 0}
+textarea.gone{transition:opacity 2.4s,transform 2.4s;opacity:0;transform:translateY(-40px)}
+</style>
+<main id="app"><p style="padding:24px 0">Opening your practice…</p></main>
+<nav aria-label="Sections"><div><a href="#today">Today</a><a href="#learn">Learn</a><a href="#chant">Chant</a><a href="#listen">Listen</a></div></nav>
+<script>
+{
+/* ---------- CONTENT ---------- */
+/* Daily teachings: t title, src source, b teaching, ask reflection, do small action, c chant id */
+const DAYS=[
+{t:"Holding on is a habit",src:"Yoga Sutra 2.7",b:"Patanjali says attachment (raga) trails behind pleasure. Something felt good, so the mind reaches for it again. That makes gripping a very ordinary habit, not a flaw in you.",ask:"What am I reaching for, and what did it once give me?",do:"Notice one moment of reaching today. Name it silently: \u201creaching\u201d.",c:"soham"},
+{t:"Two wings",src:"Yoga Sutra 1.12",b:"The mind settles through practice (abhyasa) and non-attachment (vairagya) together. Practice without letting go becomes striving. Letting go without practice becomes drifting.",ask:"Which one do I need more of this week: showing up, or loosening?",do:"Do one small thing properly, then leave it alone.",c:"sutra"},
+{t:"Letting go is not uncaring",src:"Yoga Sutra 1.15",b:"Vairagya literally suggests being without the \u201ccolouring\u201d of craving. You can love someone or something fully and still loosen the demand that it be a certain way.",ask:"What part of this is love, and what part is demand?",do:"Say or do something kind with no eye on the response.",c:"lokah"},
+{t:"The work, not the fruit",src:"Bhagavad Gita 2.47",b:"Krishna tells Arjuna that his claim is on the action, not on its results. The next line warns against the opposite too: do not cling to doing nothing.",ask:"Where am I carrying a result that was never mine to control?",do:"Choose one action today and decide in advance that doing it is enough.",c:"shivaya"},
+{t:"Enough, for now",src:"Yoga Sutra 2.42",b:"Santosha, contentment, is a practice and not a mood. It does not ask you to pretend things are fine. It asks what is already sufficient in this minute.",ask:"What is sufficient right now, even if not everything is?",do:"Name three ordinary things that held you up today.",c:"om"},
+{t:"The open hand",src:"Yoga Sutra 2.39",b:"Aparigraha is non-grasping: taking what is needed and not hoarding things, roles or old versions of yourself.",ask:"Which old version of me am I still storing?",do:"Give away, delete or put down one thing.",c:"soham"},
+{t:"Four ways to meet people",src:"Yoga Sutra 1.33",b:"Friendliness towards the happy, compassion for those in pain, gladness for the good, and equanimity where someone does harm. Equanimity here is steadiness. It does not mean you must accept harm.",ask:"Which of the four would help with the person on my mind?",do:"Try that one attitude for a single conversation. Include yourself.",c:"lokah"},
+{t:"The chain",src:"Bhagavad Gita 2.62\u201363",b:"The Gita traces a sequence: dwelling on something breeds attachment, then desire, then anger, then confusion. The useful part is that the first link is attention, and attention can move.",ask:"What do I keep returning to, and at what time of day?",do:"When it comes, move your attention to your feet for three breaths.",c:"shivaya"},
+{t:"Turn it over",src:"Yoga Sutra 2.33",b:"Pratipaksha bhavana: when a harmful thought disturbs you, cultivate the other side. This is not forced positivity. It means looking for what else is also true.",ask:"What thought is loudest, and what else is also true?",do:"Write the second truth where you will see it.",c:"asato"},
+{t:"Suffering not yet here",src:"Yoga Sutra 2.16",b:"\u201cPain that has not yet come can be avoided.\u201d Patanjali does not promise to erase what already hurts. He points to what we add from here.",ask:"What part is the pain itself, and what am I adding on top?",do:"Drop one addition, just for this evening.",c:"om"},
+{t:"Steady and easy",src:"Yoga Sutra 2.46\u201347",b:"A posture should be steady and comfortable, and it is perfected by relaxing effort. The same is a fair test for how you hold your life.",ask:"Where am I using more force than this needs?",do:"Soften your jaw, hands and belly each time you wait for something.",c:"soham"},
+{t:"The restless mind",src:"Bhagavad Gita 6.34\u201335",b:"Arjuna complains that controlling the mind is like controlling the wind. Krishna agrees that it is hard, then gives the same two tools as Patanjali: practice and detachment.",ask:"Can I be a beginner at this without it being a failure?",do:"Each time you wander while sitting, count the return and not the wandering.",c:"sutra"},
+{t:"The watcher",src:"Mundaka Upanishad 3.1.1",b:"Two birds share a tree. One eats the fruit, sweet and bitter. The other simply looks on. The image points to a part of you that can witness feeling without being swept off by it.",ask:"Can I feel this and also notice that I am feeling it?",do:"Once today, say \u201csadness is here\u201d or \u201cworry is here\u201d instead of \u201cI am\u201d.",c:"asato"},
+{t:"Placing it down",src:"Yoga Sutra 2.45",b:"Ishvara pranidhana is surrender: offering up what you cannot manage. If a deity does not fit for you, life or simply \u201cnot mine to control\u201d will do.",ask:"What can I put down tonight without solving it?",do:"Tell one trusted person something you have been carrying alone.",c:"lokah"}
+];
+/* Chants: each line = [Devanagari for the voice, plain meaning, syllables as "text:note:beats"] */
+const CH={
+om:{n:"Om",m:"The sound treated in the Upanishads as standing for the whole. Let it open as a, round into u, close in m, then hear the silence.",l:[["ओम","Om","O:0:4 mmm:0:4"],["ओम","Om","O:0:4 mmm:0:4"],["ओम शान्तिः शान्तिः शान्तिः","Om, peace, peace, peace","Om:0:2 śān:2:1 tiḥ:0:1 śān:2:1 tiḥ:0:1 śān:0:1 tiḥ:-2:3"]]},
+soham:{n:"So ham",m:"\u201cI am that.\u201d Linked with the breath: so on the way in, ham on the way out. Good when words feel like too much.",l:[["सो हम","I am that","so:0:3 ham:-2:4"],["सो हम","I am that","so:2:3 ham:0:4"]]},
+shivaya:{n:"Om namah shivaya",m:"A bow to Shiva, understood by many as the inner self or as the force that dissolves what is finished. The core five syllables come from the Shri Rudram of the Yajur Veda.",l:[["ओम नमः शिवाया","Om, I bow to Shiva","Om:0:2 na:0:1 maḥ:2:1 śi:2:1 vā:4:2 ya:2:1"],["ओम नमः शिवाया","Om, I bow to Shiva","Om:4:2 na:2:1 maḥ:2:1 śi:0:1 vā:-2:2 ya:0:2"]]},
+lokah:{n:"Lokah samastah",m:"\u201cMay all beings everywhere be happy.\u201d A later Sanskrit benediction, widely used to close yoga classes. It is often called Vedic, but it is not found in the Vedas themselves. \u201cAll beings\u201d includes you.",l:[["लोकाः समस्ताः","All worlds, all beings","lo:0:1 kāḥ:2:2 sa:0:1 ma:2:1 stāḥ:4:2"],["सुखिनो भवन्तु","may they be happy","su:4:1 khi:2:1 no:2:2 bha:0:1 van:-2:1 tu:0:3"]]},
+asato:{n:"Asato ma",m:"From the Brihadaranyaka Upanishad (1.3.28). A request to be led, not a claim to have arrived.",l:[["असतो मा सद्गमया","Lead me from the unreal to the real","a:0:1 sa:0:1 to:2:1 mā:0:2 sad:0:1 ga:2:1 ma:0:1 ya:0:2"],["तमसो मा ज्योतिर्गमया","from darkness to light","ta:0:1 ma:0:1 so:2:1 mā:0:2 jyo:0:1 tir:2:1 ga:2:1 ma:0:1 ya:0:2"],["मृत्योर्मा अमृतं गमया","from the passing to the undying","mṛt:0:1 yor:2:1 mā:0:2 a:0:1 mṛ:0:1 taṁ:2:1 ga:2:1 ma:0:1 ya:0:2"],["ओम शान्तिः शान्तिः शान्तिः","Om, peace, peace, peace","Om:0:2 śān:2:1 tiḥ:0:1 śān:2:1 tiḥ:0:1 śān:0:1 tiḥ:-2:3"]]},
+sutra:{n:"Two sutras",m:"Yoga Sutras 1.2 and 1.12: what yoga is, and how it happens. Chanting them is how they were memorised.",l:[["योगश्चित्त वृत्ति निरोधः","Yoga is the settling of the mind\u2019s movements","yo:0:1 gaś:0:1 cit:2:1 ta:0:1 vṛt:0:1 ti:2:1 ni:0:1 ro:2:2 dhaḥ:0:2"],["अभ्यास वैराग्याभ्यां तन्निरोधः","It settles through practice and non-attachment","a:0:1 bhyā:2:1 sa:0:1 vai:0:1 rāg:2:1 yā:2:1 bhyāṁ:0:2 tan:0:1 ni:0:1 ro:2:2 dhaḥ:0:2"]]}
+};
+/* Lessons: h key idea, b detail, x worth questioning, q questions [question, options (first is correct), why] */
+const LS=[
+{id:"what",t:"What yoga is",h:"Yoga is the settling (nirodha) of the movements (vritti) of the mind (chitta). Then the seer rests in its own nature.",b:"That is Sutras 1.2 and 1.3. Patanjali lists five movements: correct knowledge, error, imagination, sleep and memory. Even correct knowledge counts as a movement, so the aim is not simply better thoughts.",x:"\u201cYoga means union\u201d comes from one meaning of the root yuj. In the Sutras the classical commentary reads it as concentration, and the goal is telling awareness and matter apart, not merging them.",q:[["In Sutra 1.2, what does nirodha refer to?",["The settling of mental movements","The perfecting of physical postures","The merging of self and universe","The control of daily appetite"],"1.2 defines yoga as chitta-vritti-nirodha."],["Which of these is one of the five vrittis?",["Memory","Anger","Hunger","Compassion"],"The five are correct knowledge, error, imagination, sleep and memory."],["What happens when the movements settle, according to 1.3?",["The seer rests in its own nature","The body becomes free of illness","The mind gains special powers","The world disappears from view"],"1.3 says the seer then abides in its own form."]]},
+{id:"two",t:"Practice and letting go",h:"Abhyasa is steady effort towards stillness. Vairagya is loosening the thirst for things.",b:"Sutra 1.14 gives practice three conditions: a long time, without interruption, and with care. Sutra 1.15 describes vairagya as mastery over craving for things seen or heard about.",x:"\u201cWithout interruption\u201d can turn into a stick to beat yourself with. A missed day is just a missed day. This app counts days practised and never streaks.",q:[["Which pair does Sutra 1.12 give for settling the mind?",["Practice and non-attachment","Breath and posture","Devotion and knowledge","Silence and fasting"],"Abhyasa and vairagya work as a pair."],["Vairagya is best described as:",["Loosening the thirst for things","Avoiding close relationships","Giving up all possessions","Feeling nothing about outcomes"],"It is about craving. It does not require numbness or withdrawal."],["Which is NOT one of the conditions for practice in 1.14?",["Under a teacher\u2019s eye","For a long time","Without interruption","With devoted care"],"A teacher is traditional, but 1.14 does not list one."]]},
+{id:"klesha",t:"The five kleshas",h:"Five causes of suffering: ignorance (avidya), I-am-ness (asmita), attachment (raga), aversion (dvesha), and clinging to life (abhinivesha).",b:"Avidya is the field in which the others grow (2.4). It means mistaking the temporary for the permanent. Raga follows pleasure, dvesha follows pain. Aversion is still a tie: pushing something away keeps you attached to it.",x:"This is a map for looking inward, not a diagnosis. Grief, depression and anxiety are not evidence of spiritual failure, and they respond to human and professional help.",q:[["Which klesha is the ground for the other four?",["Avidya","Raga","Asmita","Dvesha"],"2.4 calls avidya the field of the others."],["Raga is the pull that follows:",["Pleasure","Pain","Fear","Ignorance"],"2.7: raga follows pleasure. 2.8: dvesha follows pain."],["Why can dvesha bind you as much as raga?",["Pushing away still keeps you tied","It is listed before raga in the text","It only affects advanced students","It is caused by too much practice"],"Resistance keeps attention on its object, just as craving does."]]},
+{id:"limbs",t:"The eight limbs",h:"Yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi.",b:"The first five are called outer limbs, and the last three inner limbs (3.7). Dharana places attention, dhyana is when it flows without breaks, and samadhi is when only the object seems to remain.",x:"They are often taught as a ladder. \u201cLimbs\u201d suggests parts that grow together, and people do meet stillness before they have mastered ethics or posture.",q:[["Which limb is withdrawal of the senses?",["Pratyahara","Pranayama","Dharana","Niyama"],"Pratyahara is the fifth limb."],["What separates dhyana from dharana?",["Attention flows without breaks","The eyes stay fully closed","The breath is held longer","A mantra is always used"],"Dharana places attention. Dhyana is its unbroken flow (3.1\u20133.2)."],["Which three are the inner limbs?",["Dharana, dhyana, samadhi","Yama, niyama, asana","Asana, pranayama, pratyahara","Pratyahara, dharana, dhyana"],"3.7 calls the last three more internal than the first five."]]},
+{id:"ethics",t:"Yamas and niyamas",h:"Yamas: non-harming, truth, non-stealing, wise use of energy, non-grasping. Niyamas: cleanliness, contentment, discipline, self-study, surrender.",b:"In Sanskrit: ahimsa, satya, asteya, brahmacharya, aparigraha; then shaucha, santosha, tapas, svadhyaya, ishvara pranidhana. Tradition reads non-harming as coming first, so truth is told in a way that avoids harm.",x:"Brahmacharya meant celibacy in the original setting. \u201cWise use of energy\u201d is a modern softening. That is a reasonable adaptation, but it is one.",q:[["Which yama is non-grasping?",["Aparigraha","Asteya","Ahimsa","Santosha"],"Aparigraha. Asteya is non-stealing; santosha is a niyama."],["Which of these is a niyama?",["Self-study (svadhyaya)","Truthfulness (satya)","Non-harming (ahimsa)","Non-stealing (asteya)"],"Svadhyaya is a niyama. The rest are yamas."],["Santosha is best understood as:",["Practising contentment now","Pretending nothing is wrong","Waiting for better times","Giving up every ambition"],"It works with what is here. It is not denial."]]},
+{id:"guna",t:"The three gunas",h:"Everything in nature mixes three qualities: sattva (clarity), rajas (movement), tamas (weight).",b:"They come from Samkhya philosophy and are developed in Gita chapter 14. Tamas is not evil: sleep needs it. Rajas gets you out of bed. The skill is noticing the mix and nudging it.",x:"Even sattva binds, says the Gita, through attachment to happiness and knowledge. A wellness habit can be a very tidy form of clinging.",q:[["Restlessness and drive belong to:",["Rajas","Tamas","Sattva","Purusha"],"Rajas is activity and movement."],["How does sattva bind, according to the Gita?",["Through attachment to happiness and knowledge","Through laziness, sleep and heavy dullness","Through anger, greed and restless action","It does not bind anyone in any way"],"Gita 14.6. Even clarity can be clung to."],["Heaviness and inertia belong to:",["Tamas","Rajas","Sattva","Prana"],"Tamas is weight and inertia."]]},
+{id:"paths",t:"The four paths",h:"Karma (action), bhakti (devotion), jnana (knowledge) and raja (meditation).",b:"Karma yoga is acting without clutching at the result. Bhakti is where chanting mostly lives. Jnana asks \u201cwho am I?\u201d. Raja is the name later given to Patanjali\u2019s meditative path.",x:"The neat set of four was popularised by Swami Vivekananda in the 1890s. The Gita discusses these approaches, but not as a tidy menu of four.",q:[["Acting without clinging to the result is:",["Karma yoga","Jnana yoga","Raja yoga","Hatha yoga"],"This is the teaching of Gita 2.47."],["Devotional chanting belongs mainly to:",["Bhakti yoga","Jnana yoga","Karma yoga","Raja yoga"],"Bhakti is the path of devotion."],["Who popularised the set of four paths?",["Swami Vivekananda","Patanjali","B. K. S. Iyengar","Shankara"],"His books of the 1890s set the pattern most courses use."]]},
+{id:"kosha",t:"Five layers",h:"The koshas: food (annamaya), breath-energy (pranamaya), mind (manomaya), discernment (vijnanamaya), bliss (anandamaya).",b:"The model comes from the Taittiriya Upanishad. It gives a practical check-in from the outside in: body, breath, feelings, understanding, and whatever is quiet underneath.",x:"The layers are ways of attending. They are not physical shells that anyone has measured.",q:[["Which layer is breath and vital energy?",["Pranamaya","Annamaya","Manomaya","Vijnanamaya"],"Prana is breath or vital energy."],["Which text does the kosha model come from?",["Taittiriya Upanishad","Yoga Sutras","Hatha Yoga Pradipika","Bhagavad Gita"],"It is set out in the Taittiriya Upanishad."],["Annamaya kosha is the layer of:",["Food, the physical body","Bliss, the quiet beneath","Mind, thought and feeling","Discernment and insight"],"Anna means food."]]},
+{id:"subtle",t:"Prana, nadis and chakras",h:"Prana moves through channels (nadis). The three main ones are ida, pingala and the central sushumna. Chakras are points of focus along it.",b:"Ida is linked with the moon and cooling, pingala with the sun and heating. Alternate-nostril breathing is traditionally meant to balance them.",x:"Older texts give different numbers of chakras. The rainbow colours and the psychological meanings are largely 20th-century Western additions. Useful as contemplation, not as anatomy.",q:[["Which is the central channel?",["Sushumna","Ida","Pingala","Prana"],"Ida and pingala run either side of sushumna."],["The rainbow-coloured chakra system is:",["Largely a modern Western addition","Set out by Patanjali in the Sutras","Described in the Bhagavad Gita","Identical in all tantric texts"],"Tantric sources vary in number, colour and location."],["Pingala is traditionally linked with:",["The sun and heating","The moon and cooling","The earth and stability","Space and silence"],"Pingala is solar. Ida is lunar."]]}
+];
+const GL=[["Abhyasa","steady, repeated practice"],["Vairagya","non-attachment, loosening craving"],["Raga","attachment that follows pleasure"],["Dvesha","aversion that follows pain"],["Avidya","not seeing things as they are"],["Asmita","I-am-ness, over-identifying"],["Abhinivesha","clinging to life"],["Ahimsa","non-harming"],["Satya","truthfulness"],["Aparigraha","non-grasping"],["Santosha","contentment"],["Tapas","discipline, inner heat"],["Svadhyaya","self-study and study of texts"],["Ishvara pranidhana","surrender to something larger"],["Pratyahara","turning the senses inward"],["Dharana","placing attention on one point"],["Dhyana","unbroken flow of attention"],["Samadhi","absorption"],["Purusha","pure awareness, the witness"],["Prakriti","nature: matter and also mind"],["Samskara","an imprint left by past experience"],["Upeksha","equanimity"],["Karuna","compassion"],["Maitri","friendliness"]];
+const SP="https://open.spotify.com/";
+const SG=[["Learn by repeating","These teach pronunciation, so start here.",[
+["track/1HwqSwz1ooNrfSKFgKas0U","Yoga Sutra Verses in Slowly Enunciated Sanskrit","Dr Siddharth Ashvin Shah, 9 min"],
+["episode/4Mko7PHEsGkz698bLwiFQ4","Chanting Level I, part 4","David Andrew Miliotis, podcast, call and response"],
+["album/3Wsec825OIne05DyuufFte","Learn to Chant Yoga Invocations","Manorama, album"],
+["album/3znKMvE93yXx2U0RCA5qaA","Patanjali\u2019s Yogasutra: A Chanting Guide","T. K. V. Desikachar, album"]]],
+["Sing along","The chants from this app, and one more, in full musical settings.",[
+["track/7ppQlpZ7v2DFdl3mh5bu0f","Lokah Samastah Sukhino Bhavantu","Radhika Vekaria, under 3 min"],
+["track/2ZTcI2eXsnOCEtTnGPJftg","Lokah samastah sukhino bhavantu","David Lurey, 8 min"],
+["album/1BFLo5HT2GIt49P4uqSZ4W","Om Namah Shivaya, in The Essential Collection","Deva Premal, look for it in the track list"],
+["album/55qbMjcJd92Po54nkLmukm","Om Asatoma, in Yoga Music Mantras & Chants","Featuring Deva Premal and Miten, second track"],
+["track/1kYeYUOjvEX9Vg3Tb8VIHR","Gayatri Mantra","Deva Premal, 10 min"]]],
+["Sit with","No words. For meditation or under your own chanting.",[
+["album/00Ouq4aOSuMF9v1ZLGAwvl","Tanpura Drone in C","Bagno Armonico, 1 hour. Same key as this app\u2019s low setting"],
+["track/5OLfxjF2cWxcvRfpsGHMhn","Tanpura Drone in C sharp","Bagno Armonico, 11 min"],
+["track/1uxMFlCjZLLfQcwQRTu3qk","Tibetan Bowls Sound Massage","Bagno Armonico"]]]];
+
+/* The path: 8 parts of 5 daily bites. Part: [name, meditation name, meditation how, bites]. Bite: [title, source, text, question id from a lesson OR [question, options (first is correct), why]] */
+const PT=[
+["The mind","Counting breaths","Count each out-breath from 1 to 10, then start again. If you lose count, go back to 1. Losing count is expected.",[
+["What yoga is","Yoga Sutra 1.2\u20131.3","Patanjali defines yoga as the settling of the mind\u2019s movements. When they settle, you rest as the one who sees. Everything else on this path explains why the mind moves, and how it settles.","what0"],
+["Five kinds of movement","Yoga Sutra 1.5\u20131.11","Correct knowledge, error, imagination, sleep and memory. Each can be painful or not. A memory is a movement of mind happening now, even when its subject is long gone.","what1"],
+["Two wings","Yoga Sutra 1.12\u20131.16","How does it settle? Through practice and non-attachment together. Keep these two in view: every later method is one, the other, or both.","two0"],
+["What gets in the way","Yoga Sutra 1.30\u20131.31","Patanjali lists nine obstacles, including illness, dullness, doubt, laziness and losing ground already gained. Pain, low mood and unsteady breath come with them. Struggle was expected from the start.",["How does Patanjali treat doubt and lost ground?",["As common obstacles on the path","As proof you should stop","As results of a poor teacher","As signs of advanced practice"],"They are named among the nine obstacles in 1.30."]],
+["Four attitudes","Yoga Sutra 1.33","A clear mind also depends on how you meet people: friendliness, compassion, gladness, equanimity. So calm is partly built off the cushion. Next: why the mind gets disturbed at all.",["Which attitude is suggested towards those who are suffering?",["Compassion","Equanimity","Gladness","Friendliness"],"Karuna, compassion, is for those in pain."]]]],
+["Why we suffer","Naming","Rest on the breath. When something pulls you, name it in one word: thinking, wanting, resisting, feeling. Then return.",[
+["Not seeing clearly","Yoga Sutra 2.3\u20132.5","Part one said the mind moves. Here is what drives it: five kleshas. The root is avidya, taking the changing for the permanent. The other four grow from it.","klesha0"],
+["Mistaken identity","Yoga Sutra 2.6","Asmita is treating the instrument of seeing as the seer. In daily life it sounds like \u201cI am my job\u201d or \u201cI am this feeling\u201d.",["Asmita is confusing:",["The seer with the instrument of seeing","Pleasure with lasting happiness","Truth with imagination","Practice with its results"],"2.6 describes the two appearing to be one."]],
+["Attachment","Yoga Sutra 2.7","Raga follows pleasure. Notice the order: a good experience, a memory of it, then a demand for it. The experience is not the problem. The demand is what binds.","klesha1"],
+["Aversion","Yoga Sutra 2.8","Dvesha follows pain. It is attachment in reverse. Fighting a feeling can hold it as firmly as craving does.","klesha2"],
+["Clinging to continuity","Yoga Sutra 2.9","Abhinivesha is the wish to go on, present even in the wise. It is natural and protective. On a smaller scale it shows in how hard any ending feels.",["According to 2.9, who has abhinivesha?",["Everyone, even the wise","Only beginners","Only people who are ill","Those who skip practice"],"The sutra says it is established even in the wise."]]]],
+["What we are made of","The watcher","Notice sounds, then sensations, then thoughts, as things that come and go. Now and then ask lightly: what is noticing this?",[
+["Awareness and nature","Samkhya","Behind the Sutras stands Samkhya philosophy. It names two realities: purusha, pure awareness, and prakriti, nature. Your thoughts belong to nature. That is why asmita was called a mix-up.",["In Samkhya, thoughts belong to:",["Prakriti","Purusha","Neither one","Both equally"],"Mind is a subtle part of nature. Purusha only witnesses."]],
+["Three qualities","Bhagavad Gita 14","Nature is woven from sattva, rajas and tamas: clarity, movement, weight. Moods shift because the mix shifts. You can nudge it with sleep, food, company and practice.","guna0"],
+["Parts of the mind","Samkhya","Manas gathers impressions. Ahamkara says \u201cthis is mine\u201d. Buddhi discerns and decides. Letting go happens when buddhi notices ahamkara at work.",["Which part of mind claims \u201cthis is mine\u201d?",["Ahamkara","Buddhi","Manas","Purusha"],"Ahamkara literally means the I-maker."]],
+["Grooves","Yoga Sutra 2.12\u20132.15","Actions leave imprints, samskaras, which incline us to repeat them. That is karma at its most practical. Practice lays down new grooves, and old ones weaken with disuse.",["A samskara is:",["An imprint left by experience","A type of breathing exercise","A vow taken by students","A fixed and final destiny"],"Imprints incline us. They do not fix the outcome."]],
+["What freedom means","Yoga Sutra 2.25, 4.34","Patanjali calls freedom kaivalya: awareness standing on its own, no longer confused with what it sees. The world does not vanish. The mix-up ends. Next: how to live towards that.",["Kaivalya means that awareness is:",["No longer confused with what it sees","Merged with a personal god","Emptied of all kindness","Free from ever having a body"],"It is the end of misidentification."]]]],
+["Living it","Kindness","Bring to mind someone easy to love, then yourself, then someone neutral. For each: may you be safe, may you be well, may you be at ease.",[
+["Eight limbs","Yoga Sutra 2.29","Here is the method that addresses all of that: ethics, observances, posture, breath, sense withdrawal, concentration, meditation, absorption. It begins with how you treat others.","limbs2"],
+["Kind, then true","Yoga Sutra 2.30, 2.35\u20132.36","Ahimsa, non-harming, comes first, and satya, truth, serves it. Non-harming includes the way you speak to yourself.",["Which yama is listed first?",["Ahimsa","Satya","Asteya","Aparigraha"],"Tradition treats the other yamas as resting on it."]],
+["Not taking, not hoarding","Yoga Sutra 2.37\u20132.39","Asteya: do not take what is not given, including time and credit. Brahmacharya: do not scatter your energy. Aparigraha: do not grip. These are the kleshas answered in daily behaviour.","ethics0"],
+["Clean, content, disciplined","Yoga Sutra 2.40\u20132.43","Shaucha clears space. Santosha finds enough. Tapas is the warmth of doing something mildly hard because it matters. Discipline without contentment tends to burn out.","ethics2"],
+["Study and surrender","Yoga Sutra 2.1, 2.44\u20132.45","Svadhyaya is studying texts and yourself. Ishvara pranidhana is offering up the outcome. With tapas they form kriya yoga, the yoga of action: effort, reflection, release.",["Kriya yoga in Sutra 2.1 combines tapas, svadhyaya and:",["Ishvara pranidhana","Aparigraha","Pranayama","Santosha"],"Effort, self-study and surrender."]]]],
+["Body and breath","Body scan","Move attention slowly from feet to head. At each place, notice what is there, and let the out-breath soften it. Nothing needs fixing.",[
+["Posture","Yoga Sutra 2.46\u20132.48","Patanjali gives posture three sutras: steady, comfortable, perfected by relaxing effort. The aim was a seat you could meditate in.",["How does Patanjali say posture is perfected?",["By relaxing effort","By daily repetition","By stronger muscles","By a teacher\u2019s touch"],"2.47: loosening of effort, and absorption in the boundless."]],
+["Vital energy","Prashna Upanishad 3","Prana is life-force, closely tied to breath. Tradition describes five flows, or vayus: inward, downward, digesting, upward, and circulating.",["How many main vayus does tradition describe?",["Five","Three","Seven","Eight"],"Prana, apana, samana, udana and vyana."]],
+["Channels","Hatha Yoga Pradipika","Prana is said to move through nadis. Ida cools, pingala heats, and sushumna runs between them. Hatha practice aims to balance the two sides so that the centre opens.","subtle0"],
+["Working with breath","Yoga Sutra 2.49\u20132.53","Pranayama refines the breath, and Patanjali says it thins the covering over inner light and readies the mind to concentrate. Longer out-breaths are a gentle place to start.",["What does pranayama ready the mind for, in 2.53?",["Concentration","Sleep","Study of texts","Stronger postures"],"It makes the mind fit for dharana."]],
+["Chakras, honestly","Tantric texts","Chakras are places to rest attention, described with varying numbers in tantric sources. The seven-colour version is modern. Treat them as a map for contemplation. Next: attention turns inward.","subtle1"]]],
+["Going inward","One point","Choose one spot where you feel the breath, such as the nostrils. Keep attention there. Each time it slips, bring it back to that same spot.",[
+["Turning in","Yoga Sutra 2.54\u20132.55","Pratyahara is when the senses stop chasing their objects. Sound still arrives. You just do not follow it. This is the hinge between the outer and inner limbs.","limbs0"],
+["Placing attention","Yoga Sutra 3.1","Dharana is holding the mind to one place. The effort you feel when bringing it back is this limb at work.",["Bringing a wandering mind back to one place is:",["Dharana","Samadhi","Pratyahara","Niyama"],"3.1: binding the mind to one place."]],
+["Flow","Yoga Sutra 3.2","Dhyana is the same attention, now unbroken. You cannot force it. You set up dharana and it sometimes arrives.","limbs1"],
+["Absorption","Yoga Sutra 3.3","In samadhi only the object shines, as if you had stepped out of the way. There are several grades, and the finest leaves no object at all. It is a description, not a target for tonight.",["In samadhi, what seems to remain?",["Only the object","Only the breath","Only the body","Only memory"],"3.3: the object alone shines forth."]],
+["Five layers","Taittiriya Upanishad 2","The koshas give another way in: body, breath, mind, discernment, bliss. Compare it with the eight limbs. Both move from outer to inner.","kosha0"]]],
+["The other paths","Silent chant","Repeat \u201cso\u201d on the in-breath and \u201cham\u201d on the out-breath, silently. Let the sound get fainter until you are mostly listening.",[
+["Action","Bhagavad Gita 2.47\u20132.48","So far the path has been mostly meditation. The Gita speaks to people with jobs and duties: act fully, and release the claim on results. Evenness itself, it says, is yoga.","paths0"],
+["Devotion","Bhagavad Gita 9, 12","Bhakti turns attachment instead of cutting it: love is pointed at something larger. Chanting works this way, which is why it can help when analysis does not.","paths1"],
+["Knowledge","Upanishads, Advaita Vedanta","Jnana asks what you are when each passing thing is set aside: \u201cnot this, not this\u201d. Advaita concludes that the self and the whole are one.",["What is the method \u201cneti neti\u201d?",["Setting aside what you are not","Repeating a name of God","Holding the breath gently","Listing your good deeds"],"It means \u201cnot this, not this\u201d."]],
+["Sound","Mandukya Upanishad","This short text maps Om onto waking, dreaming and deep sleep, with silence as the fourth. That is why you listen to the quiet after the chant.",["In the Mandukya, what matches the silence after Om?",["The fourth state","Waking","Dreaming","Deep sleep"],"Turiya, simply \u201cthe fourth\u201d."]],
+["Choosing","Bhagavad Gita","The paths overlap. Most people lean on one by temperament and borrow from the rest. The menu of four is a modern arrangement of older ideas.","paths2"]]],
+["The whole map","Open sitting","No method. Sit and let everything come and go. If you get lost, take three breaths, then open up again.",[
+["Oldest roots","Vedas and Upanishads","The Vedas are mostly hymns and ritual. The Upanishads turn inward and ask about the self. The Katha compares the body to a chariot, the senses to horses, and the mind to the reins.",["In the Katha\u2019s chariot image, the senses are:",["The horses","The reins","The driver","The road"],"Mind is the reins, buddhi the driver."]],
+["The great syntheses","Gita and Sutras","The Gita weaves action, knowledge and devotion into one conversation. The Sutras compress meditation into about 195 lines. Scholars date both only roughly, to around two thousand years ago.",["Roughly how many sutras does Patanjali\u2019s text contain?",["195","18","108","700"],"195 or 196, depending on the edition. The Gita has about 700 verses."]],
+["The body arrives","Hatha texts","Medieval hatha yoga, as in the Hatha Yoga Pradipika (about the 15th century), used body and breath as the way to meditation. This is where many techniques are first detailed.",["The Hatha Yoga Pradipika dates from about:",["The 15th century","The 1st century","The 5th century BCE","The 19th century"],"It gathers earlier hatha teachings."]],
+["The modern turn","19th and 20th centuries","Vivekananda brought raja yoga west in the 1890s. Krishnamacharya and his students shaped the flowing posture classes known today, drawing on Indian and other physical culture. New is not the same as fake.",["Who taught both Iyengar and Pattabhi Jois?",["Krishnamacharya","Vivekananda","Shankara","Patanjali"],"T. Krishnamacharya taught in Mysore in the 1930s."]],
+["Where they disagree","Looking back","Patanjali separates awareness from nature. Advaita says there was only ever one. Tantra sees the world itself as sacred. They share a claim you can test: grip loosens when you see clearly. Which view helps you live well?",["Which view says awareness and nature are truly two?",["Patanjali\u2019s yoga","Advaita Vedanta","Every school of yoga","No school of yoga"],"The Sutras follow Samkhya\u2019s dualism. Advaita is non-dual."]]]]
+];
+const BT=PT.flatMap((p,i)=>p[3].map((b,k)=>({p:i,k,n:i*5+k,t:b[0],src:b[1],b:b[2],q:b[3]})));
+
+/* ---------- STATE: b={n bites finished,d date of last};  q[id]={n attempts,s correct in a row,due,w in come-back list} ---------- */
+const $=s=>document.querySelector(s),app=$('#app');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const KEY='yoga-practice-v1';
+let S={days:[],q:{},low:true,b:{n:0,d:''}};
+const mix=(a,b)=>{const q={...a.q};for(const k in b.q||{})if(!q[k]||b.q[k].n>q[k].n)q[k]=b.q[k];return{days:[...new Set([...a.days,...(b.days||[])])].sort(),q,low:a.low,b:(b.b?.n||0)>(a.b?.n||0)?{...b.b}:a.b}};
+try{S=mix(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let ref=null,busy=false,dirty=false;
+const push=async()=>{if(!ref||busy)return;busy=true;try{while(dirty){dirty=false;await ref.set(JSON.parse(JSON.stringify(S)))}}catch(e){}busy=false};
+const save=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()};
+(async()=>{try{const db=await window.claude?.use('db'),u=await window.claude?.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;const r=db.doc('data/users/'+id+'/progress'),s=await r.get();if(!s.exists&&s.metadata?.fromCache)return;if(s.exists)S=mix(S,JSON.parse(JSON.stringify(s.data())));ref=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dirty)push();if(!P.on&&view()!=='chant'&&!quizOn)render()}catch(e){}})();
+
+/* ---------- SOUND ---------- */
+let ac,out,droneT=null,run=0,lit=[];
+const audio=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.8;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!=='running')ac.resume();return ac};
+const base=()=>S.low?130.81:196;
+const pluck=f=>{const t=ac.currentTime,g=ac.createGain(),l=ac.createBiquadFilter();l.type='lowpass';l.frequency.setValueAtTime(f*9,t);l.frequency.exponentialRampToValueAtTime(f*2.5,t+4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.exponentialRampToValueAtTime(.0005,t+5);for(const d of[-3,3]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=d;o.connect(l);o.start(t);o.stop(t+5.1)}l.connect(g);g.connect(out)};
+const drone=on=>{clearInterval(droneT);droneT=null;if(!on)return;audio();let i=0;const f=()=>{const b=base()/2;pluck([b*1.5,b*2,b*2,b][i++%4])};f();droneT=setInterval(f,1150)};
+const bell=()=>{audio();const t=ac.currentTime;[[1,.22,7],[2.71,.1,5],[5.2,.04,3]].forEach(([m,v,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=220*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d)})};
+const VW={a:[700,1150,2600],i:[300,2200,2900],u:[330,800,2300],e:[450,1900,2500],o:[480,850,2500],m:[250,1000,2200]};
+const vowel=s=>{const c=s.toLowerCase().replace(/ā/g,'a').replace(/ṛ/g,'i').match(/[aeiou]/);return VW[c?c[0]:'m']};
+const sing=(syl,note,dur,vol)=>{const t=ac.currentTime,o=ac.createOscillator(),v=ac.createOscillator(),vg=ac.createGain(),g=ac.createGain();o.type='sawtooth';o.frequency.value=base()*2**(note/12);v.frequency.value=5;vg.gain.value=dur>1?2.2:0;v.connect(vg);vg.connect(o.frequency);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.09);g.gain.setValueAtTime(vol,t+Math.max(.1,dur-.14));g.gain.linearRampToValueAtTime(0,t+dur);
+vowel(syl).forEach((f,i)=>{const b=ac.createBiquadFilter(),k=ac.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=[5,8,10][i];k.gain.value=[1,.6,.25][i];o.connect(b);b.connect(k);k.connect(g)});g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const voice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/^sa/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||v.find(x=>/^(mr|ne)/i.test(x.lang))}catch(e){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{const e=$('#vnote');if(e)e.textContent=vnote()}}catch(e){}
+const vnote=()=>voice()?'Each line is spoken by your phone\u2019s Hindi voice, then sung as a simple guide tone.':'This device has no Hindi voice, so you will hear the sung guide tone only. Adding a Hindi voice in the phone\u2019s speech settings turns the words on.';
+const speak=txt=>new Promise(r=>{const v=voice();if(!v)return r();let done=false;const f=()=>{if(!done){done=true;r()}};const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=.6;u.onend=f;u.onerror=f;setTimeout(f,9000);speechSynthesis.speak(u)});
+const stop=()=>{run++;drone(false);try{speechSynthesis.cancel()}catch(e){}clearInterval(tick);tick=null;open(.0);$('#ltxt').textContent='';try{lock?.release()}catch(e){}lock=null};
+let tick=null,lock=null;
+const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+const parse=l=>l[2].split(' ').map(s=>{const p=s.split(':');return[p[0],+p[1],+p[2]]});
+const chant=async(id,rounds,done)=>{stop();const me=run;audio();drone(true);awake();const beat=.62,ph=$('#phase');
+const line=async(l,i,vol)=>{const els=document.querySelectorAll('[data-l="'+i+'"] b');let k=0;for(const[s,n,d]of parse(l)){if(me!==run)return;els.forEach(e=>e.classList.remove('lit'));els[k++]?.classList.add('lit');sing(s,n,d*beat,vol);await wait(d*beat*1000)}els.forEach(e=>e.classList.remove('lit'))};
+await wait(900);
+for(let r=1;r<=rounds;r++){let i=0;for(const l of CH[id].l){if(me!==run)return;ph.textContent='Listen';document.querySelector('[data-l="'+i+'"]')?.scrollIntoView({block:'nearest'});if(r===1){await speak(l[0]);if(me!==run)return}await line(l,i,.5);if(me!==run)return;await wait(500);if(me!==run)return;ph.textContent='Your turn';await line(l,i,.13);if(me!==run)return;await wait(900);i++}}
+if(me!==run)return;stop();ph.textContent='Rest in the quiet for a moment.';done?.()};
+
+/* ---------- LOTUS ---------- */
+$('#petals').innerHTML=[-76,76,-52,52,-27,27,0].map((a,i)=>`<g class="pt" data-a="${a}"><path d="M200 206C${168} 160 172 104 200 72C228 104 232 160 200 206Z" fill="${['#c93d6c','#c93d6c','#e0527f','#e0527f','#f07a9f','#f07a9f','#ffb3c8'][i]}"/><path d="M200 206C196 160 197 110 200 80" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></g>`).join('');
+const open=(x,sec=1.2)=>document.querySelectorAll('.pt').forEach(p=>{p.style.transitionDuration=sec+'s';p.style.transform=`rotate(${p.dataset.a*(.5+.5*x)}deg) scale(${.86+.16*x})`});
+open(0);
+
+/* ---------- VIEWS ---------- */
+const view=()=>['today','learn','chant','listen'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+const P={on:false,step:0,mins:5,text:''};let quizOn=false,cur='shivaya';
+const B=()=>BT[(S.b.d===today()?S.b.n-1:S.b.n)%BT.length];
+const T=()=>DAYS[S.days.filter(d=>d<today()).length%DAYS.length];
+const head=(a,b)=>{$('#htitle').textContent=a;$('#hsub').textContent=b};
+const chantBox=id=>`<div class="card"><h3>${CH[id].n}</h3><p>${CH[id].m}</p>${CH[id].l.map((l,i)=>`<div class="ln" data-l="${i}"><p class="dev" lang="sa">${l[0].replace(/ओम/g,'ॐ').replace(/शिवाया/,'शिवाय').replace(/गमया/,'गमय').replace('सो हम','सोऽहम्').replace('योगश्चित्त वृत्ति निरोधः','योगश्चित्तवृत्तिनिरोधः').replace('अभ्यास वैराग्याभ्यां','अभ्यासवैराग्याभ्यां').replace('मृत्योर्मा अमृतं','मृत्योर्मा अमृतं')}</p><div class="syl">${parse(l).map(s=>`<b>${s[0]}</b>`).join('')}</div><small>${l[1]}</small></div>`).join('')}</div><p id="phase" aria-live="polite"></p>`;
+const pitch=()=>`<button id="pitch">Pitch: ${S.low?'low':'high'}</button>`;
+const bindPitch=()=>{$('#pitch').onclick=e=>{S.low=!S.low;save();e.target.textContent='Pitch: '+(S.low?'low':'high')}};
+const NM=['Arrive','Chant','Theory','Let go','Meditate'];
+const V={
+today(){head('Daily practice',P.on?NM[P.step]||'Done':'About 15 minutes. Stop whenever you like.');
+if(!P.on){const t=T(),z=B(),did=S.days.includes(today()),n=S.days.length;
+app.innerHTML=`<h2>${z.t}</h2><p class="mute">Theory ${z.n+1} of ${BT.length}, part ${z.p+1}: ${PT[z.p][0]}</p><div class="row"><button class="go" id="start">${did?'Practise again':'Begin'}</button><button id="one">I only have a minute</button></div>
+<div class="list">${NM.map((x,i)=>`<button data-s="${i}"><span>${x}</span><span>${['10 slow breaths',CH[t.c].n,z.t,t.t,PT[z.p][1]][i]}</span></button>`).join('')}</div>
+<p class="mute">${n?`You have practised on ${n} ${n===1?'day':'days'}.`:'Your practice days will be counted here.'} Gaps don\u2019t reset anything.</p>
+<p class="mute">Sitting quietly can make hard feelings louder. If it does, open your eyes, stand up, look round the room, and be with someone. This sits alongside support from people, never in place of it.</p>`;
+$('#start').onclick=()=>{P.on=true;P.step=0;render()};$('#one').onclick=()=>{P.on=true;P.step=0;P.short=true;render()};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{P.on=true;P.step=+b.dataset.s;render()});return}
+const t=T(),z=B(),i=P.step,bar=`<div class="steps" aria-label="Step ${i+1} of 5">${NM.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('')}</div>`,nav=`<div class="row"><button id="nx" class="${i===1||i===0||i===4?'':'go'}">${i===4?'Finish':'Next'}</button><button id="qt">Leave practice</button></div>`;
+const H=[
+`<h2>Arrive</h2><p>Sit or lie down. Breathe in as the lotus opens, out as it closes. No holding. If counting feels tight, just breathe normally and watch.</p><button class="go" id="br">Start breathing</button><p id="phase" aria-live="polite"></p>`,
+`<h2>Chant</h2>${chantBox(t.c)}<div class="row"><button class="go" id="ch">Listen and repeat, 3 rounds</button><button id="st">Stop</button>${pitch()}</div><p class="mute" id="vnote">${vnote()}</p>`,
+bite(z),
+`<h2>${t.t}</h2><p class="mute">Letting go, from ${t.src}</p><p>${t.b}</p><div class="card"><h3>Ask yourself</h3><p>${t.ask}</p><h3>Later today</h3><p style="margin:0">${t.do}</p></div><p>Name what you are gripping. Then add what you care about underneath it. You can keep the care and put down the grip.</p><label for="lt">I am holding on to\u2026 because I care about\u2026</label><textarea id="lt" rows="6" style="margin-top:6px"></textarea><div class="row"><button class="go" id="rl">Release it</button></div><p class="mute" id="phase" aria-live="polite">Your words are never saved or sent. You may be holding this again tomorrow. That is normal, and it is why this is a practice.</p>`,
+`<h2>${PT[z.p][1]}</h2><p style="font-size:20px">${PT[z.p][2]}</p><p>When you wander, come back. The coming back is the practice.</p><div class="row">${[3,5,10,20].map(m=>`<button data-m="${m}" class="${m===P.mins?'on':''}">${m} min</button>`).join('')}</div><label class="row"><input type="checkbox" id="dr" style="width:24px;height:24px" checked>Tanpura drone</label><p class="clock" id="ck">${P.mins}:00</p><div class="row"><button class="go" id="si">Start sitting</button></div><p class="mute">A bell marks the start and end. Keep the screen on, or the phone may silence it.</p>`];
+app.innerHTML=bar+H[i]+nav;
+$('#qt').onclick=()=>{P.on=false;P.short=false;P.text='';render()};
+$('#nx').onclick=()=>{if(i===2&&S.b.d!==today()){S.b={n:S.b.n+1,d:today()};save()}if(i<4&&!P.short){P.step++;render();scrollTo(0,0)}else finish()};
+if(i===0){if(P.short)$('#nx').textContent='Finish';$('#br').onclick=async()=>{stop();const me=run,N=P.short?6:10;audio();drone(true);awake();scrollTo(0,0);for(let k=1;k<=N;k++){$('#ltxt').textContent='In';open(1,4);await wait(4000);if(me!==run)return;$('#ltxt').textContent='Out';open(0,6);await wait(6000);if(me!==run)return;$('#phase').textContent=`${k} of ${N} breaths`}stop();$('#phase').textContent='Stay a moment, then move on when ready.'}}
+if(i===1){$('#ch').onclick=()=>chant(t.c,3);$('#st').onclick=()=>{stop();$('#phase').textContent=''};bindPitch()}
+if(i===2)bindBite(z);
+if(i===3){const x=$('#lt');x.value=P.text;x.oninput=()=>P.text=x.value;$('#rl').onclick=async()=>{if(!x.value.trim()){x.focus();return}bell();x.classList.add('gone');open(1,3);await wait(2500);P.text='';if(!x.isConnected)return;x.value='';x.classList.remove('gone');open(0,3);$('#phase').textContent='Gone from here. Take one slow breath out.'}}
+if(i===4){document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{P.mins=+b.dataset.m;stop();render()});$('#si').onclick=()=>{stop();awake();bell();if($('#dr').checked)drone(true);const end=Date.now()+P.mins*6e4;tick=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('#ck').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){stop();bell()}},500)}}
+},
+learn(){quizOn=false;const due=Object.values(QS).filter(q=>S.q[q.id]&&S.q[q.id].due<=today()),bad=due.length;head('Learn','One short piece a day, building to the whole map.');
+const dn=Math.min(S.b.n,BT.length);app.innerHTML=`<h2>Your path</h2><p>${dn} of ${BT.length} done. The next one opens in your daily practice, but you can read any of them here.</p>${PT.map((p,i)=>`<details class="pt2"${B().p===i?' open':''}><summary><b>${i+1}. ${p[0]}</b><span>${Math.max(0,Math.min(5,dn-i*5))} of 5</span></summary><div class="list">${BT.filter(z=>z.p===i).map(z=>`<button data-b="${z.n}"><span>${z.t}</span><span>${z.n<dn?'Done':''}</span></button>`).join('')}</div></details>`).join('')}<h2>Review</h2><p>${bad?`${bad} ${bad===1?'question is':'questions are'} ready to come back.`:'Nothing due. Answer some lesson questions and they return after 1, 3, 7, 14 and 30 days.'}</p><div class="row">${bad?'<button class="go" id="rv">Review now</button>':''}<button id="mx">10 mixed questions</button></div>
+<h2>Go deeper by topic</h2><div class="list">${LS.map(l=>`<button data-id="${l.id}"><span>${l.t}</span><span>${l.q.filter((_,k)=>S.q[l.id+k]?.s>0).length} of ${l.q.length}</span></button>`).join('')}</div>
+<h2>Glossary</h2><label for="gs">Find a Sanskrit term</label><input id="gs" type="search" autocomplete="off"><dl id="gl"></dl>`;
+if(bad)$('#rv').onclick=()=>quiz(due);$('#mx').onclick=()=>quiz(shuf(Object.values(QS)).slice(0,10));
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>read(+b.dataset.b));document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>lesson(b.dataset.id));
+const g=()=>{const s=$('#gs').value.toLowerCase();$('#gl').innerHTML=GL.filter(x=>x.join(' ').toLowerCase().includes(s)).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')||'<dd>No match. Try part of the word.</dd>'};$('#gs').oninput=g;g()},
+chant(){head('Chant','Hear a line, then repeat it in the gap.');
+app.innerHTML=`<div class="row">${Object.keys(CH).map(k=>`<button data-c="${k}" class="${k===cur?'on':''}">${CH[k].n}</button>`).join('')}</div>${chantBox(cur)}<div class="row"><button class="go" id="c3">3 rounds</button><button id="c9">9 rounds</button><button id="st">Stop</button><button id="dn">Drone only</button>${pitch()}</div><p class="mute" id="vnote">${vnote()}</p><p class="mute">No sound on iPhone? Turn off silent mode. The melody is a simple one made for this app, not the traditional Vedic accents. For real voices, use <a href="#listen" style="color:inherit">Listen</a>.</p>
+<h2>Saying the letters</h2><p>A line over a vowel (ā) makes it long. ś is close to \u201csh\u201d. ṛ is close to \u201cri\u201d. ḥ at the end is a soft breath that echoes the vowel: namaḥ sounds like \u201cnamaha\u201d. In bh and dh, add a puff of air.</p>`;
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{stop();cur=b.dataset.c;render()});
+$('#c3').onclick=()=>chant(cur,3);$('#c9').onclick=()=>chant(cur,9);$('#st').onclick=()=>{stop();$('#phase').textContent=''};$('#dn').onclick=()=>{stop();drone(true);$('#phase').textContent='Drone playing'};bindPitch()},
+listen(){head('Listen','Real voices and instruments. Each link opens in Spotify.');
+app.innerHTML=SG.map(g=>`<h2>${g[0]}</h2><p>${g[1]}</p><div class="card">${g[2].map(s=>`<a class="song" href="${SP+s[0]}" target="_blank" rel="noopener"><b>${s[1]}</b><span>${s[2]}</span></a>`).join('')}</div>`).join('')}
+};
+const finish=()=>{if(!S.days.includes(today())){S.days.push(today());save()}stop();P.on=false;P.short=false;P.step=0;P.text='';head('Done','That was enough for today.');app.innerHTML=`<h2>May all beings be happy</h2><p style="font-size:20px">Lokāḥ samastāḥ sukhino bhavantu. That includes you.</p><p>If something heavy came up, tell someone you trust about it today.</p><button class="go" id="ok">Back to today</button>`;$('#ok').onclick=render;open(1,3);scrollTo(0,0)};
+const QS={};LS.forEach(l=>l.q.forEach((q,k)=>QS[l.id+k]={id:l.id+k,q:q[0],o:q[1],y:q[2]}));
+BT.forEach(z=>{if(typeof z.q!=='string'){const id='p'+z.n;QS[id]={id,q:z.q[0],o:z.q[1],y:z.q[2]};z.q=id}});
+const grade=(q,right)=>{const r=S.q[q.id]||{n:0,s:0},s=right?r.s+1:0;S.q[q.id]={n:r.n+1,s,due:right?plus([1,3,7,14,30][Math.min(s-1,4)]):today()};save()};
+const bite=z=>`<h2>${z.t}</h2><p class="mute">Theory ${z.n+1} of ${BT.length}, ${PT[z.p][0]}. ${z.src}</p><p style="font-size:20px">${z.b}</p><div class="card"><h3>Quick check</h3><p>${QS[z.q].q}</p>${shuf(QS[z.q].o).map(o=>`<button class="opt">${o}</button>`).join('')}<div id="fb" aria-live="polite"></div></div>`;
+const bindBite=z=>{const q=QS[z.q],bs=[...document.querySelectorAll('.opt')];bs.forEach(b=>b.onclick=()=>{const right=b.textContent===q.o[0];bs.forEach(x=>{x.disabled=true;x.style.color='inherit';if(x.textContent===q.o[0])x.classList.add('r')});if(!right)b.classList.add('w');grade(q,right);$('#fb').innerHTML=`<b>${right?'Yes.':'Not this one.'}</b> ${q.y}`})};
+const read=n=>{const z=BT[n];quizOn=true;head(PT[z.p][0],`Part ${z.p+1} of ${PT.length}`);app.innerHTML=bite(z)+`<div class="row"><button id="bk">Back to Learn</button></div>`;bindBite(z);$('#bk').onclick=render;scrollTo(0,0)};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lesson=id=>{const l=LS.find(x=>x.id===id);quizOn=true;head(l.t,'Read it, question it, test it.');app.innerHTML=`<h2>The idea</h2><p style="font-size:20px">${l.h}</p><p>${l.b}</p><div class="card"><h3>Worth questioning</h3><p style="margin:0">${l.x}</p></div><div class="row"><button class="go" id="ts">Test yourself</button><button id="bk">All lessons</button></div>`;$('#ts').onclick=()=>quiz(l.q.map((_,k)=>QS[id+k]));$('#bk').onclick=render;scrollTo(0,0)};
+const quiz=list=>{quizOn=true;let i=0,ok=0;const show=()=>{if(i>=list.length){app.innerHTML=`<h2>${ok} of ${list.length} right</h2><p>${ok<list.length?'The ones you missed are in Review now and stay until you get them right.':'They will come back in a while to check they stuck.'}</p><button class="go" id="bk">All lessons</button>`;$('#bk').onclick=render;return}
+const q=list[i];head('Test yourself',`Question ${i+1} of ${list.length}`);app.innerHTML=`<h2>${q.q}</h2>${shuf(q.o).map(o=>`<button class="opt">${o}</button>`).join('')}<div id="fb" aria-live="polite"></div><div class="row"><button id="bk">Stop</button></div>`;$('#bk').onclick=render;
+const bs=[...document.querySelectorAll('.opt')];bs.forEach(b=>b.onclick=()=>{const right=b.textContent===q.o[0];bs.forEach(x=>{x.disabled=true;x.style.color='inherit';if(x.textContent===q.o[0])x.classList.add('r')});if(right)ok++;else b.classList.add('w');grade(q,right);$('#fb').innerHTML=`<div class="q"><b>${right?'Yes.':'Not this one.'}</b> ${q.y}</div><button class="go" id="nq">${i+1<list.length?'Next question':'See result'}</button>`;$('#nq').onclick=()=>{i++;show()};$('#nq').focus()})};show();scrollTo(0,0)};
+const render=()=>{stop();document.querySelectorAll('nav a').forEach(a=>a.hash.slice(1)===view()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));V[view()]()};
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+window.claude?.hot?.snapshot?.(()=>({p:{...P},cur}));
+const boot=d=>{if(d?.p)Object.assign(P,d.p);if(d?.cur)cur=d.cur;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
