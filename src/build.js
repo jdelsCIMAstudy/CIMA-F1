@@ -13,7 +13,7 @@ const PENDING = ['13 IAS 7', '14 Short-term finance', '15 Working capital', '16 
 const outcomes = {
   A1a: 'Identify the major regulators', A1b: 'Describe what regulators do', A1c: 'Explain why they regulate financial reporting',
   A2a: 'Describe the role of the board in corporate governance', A2b: 'Apply governance and stewardship principles to financial reporting',
-  B1a: 'Identify the main elements of financial statements (Conceptual Framework)',
+  B1a: 'Identify the main elements of financial statements (Conceptual Framework)', B1b: 'Explain the basis of preparation of financial statements',
   B2a: 'Explain standards on non-current assets', B2b: 'Explain standards on leases', B2c: 'Explain standards on impairment', B2d: 'Explain standards on inventory', B2e: 'Explain standards on events after the period',
   B3a: 'Prepare a statement of financial position', B3b: 'Prepare a statement of comprehensive income', B3c: 'Prepare a statement of changes in equity', B3d: 'Prepare a statement of cash flows',
   C1a: 'Distinguish direct v indirect taxes', C1b: 'Distinguish corporate v personal taxes',
@@ -30,7 +30,7 @@ const about = `<p>Built from your study text chapters, the F1 syllabus and the t
 <p><b>Objective quiz</b> picks kit questions from the chapters you choose (untried first, then weakest) and lists your answer next to the correct one at the end. <b>Mock test</b> is the timed, mixed version.</p>
 <p><b>Look up anything.</b> Long-press any word or phrase and tap <b>Look up</b>. You get the glossary entry and every card that mentions it (offline), plus a Wikipedia summary and dictionary definition when you're online. Underlined terms in cards open their glossary entry directly.</p>
 <p><b>Wrong answers</b> stay in the queue until you get that question right twice in a row. <b>Spaced review</b> brings questions back 1, 3, 7, 14 and 30 days after each correct answer.</p>
-<p><b>Checked against CIMA's blueprint.</b> Items tagged <i>Outside exam blueprint</i> are in the kit but CIMA says they won't be tested, so the timed mock leaves them out. Checked against the 2026–27 blueprint; the 2027–28 one still needs checking.</p>
+<p><b>Checked against CIMA's blueprint.</b> Items tagged <i>Outside exam blueprint</i> are in the kit but CIMA says they won't be tested, so the timed mock leaves them out. Checked against the 2027–28 F1 blueprint tables.</p>
 <p><b>Purple boxes</b> are either real-world updates since the textbook (not needed for the exam) or flags where the source question has a problem.</p>
 <p><b>Your progress</b> is stored on this device only. Use Backup before switching browser or phone.</p>`;
 

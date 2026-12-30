@@ -35,7 +35,7 @@ Still to do, by chapter:
 - Ch14–18 working capital and short-term finance: bank 232–239, 245–301; objective 206–253
 
 ## Exam blueprint check (30 Dec 2026)
-Checked against CIMA's Operational blueprint for objective tests Jan 2026 to Jan 2027. `content/blueprint.js` tags items it rules out (withholding/underlying tax calculations; presentation of discontinued operations). Tagged items stay in Learn but are left out of the mock. The 2027–28 blueprint (aicpa-cima.com, free account) has not been read: re-check when the user uploads it. F1 leases exclude sale and leaseback, liability remeasurement and lessor accounting. The user's syllabus PDF is the 2019 version.
+Checked against the F1 tables (pp. 40-47) of CIMA's 2027-28 Operational blueprint, from the user's screenshots. The standards appendix (after p. 47) has not been seen. Weightings unchanged: A 10, B 45, C 20, D 25. New against 2026-27: B1b basis of preparation (understanding), and presentation and disclosure of discontinued operations now examinable (application). Still excluded: withholding/underlying tax calculations (tagged in `content/blueprint.js`, left out of the mock), sale and leaseback, remeasurement of lease liabilities. Rollover relief, capital losses and trading losses are at understanding level only. F1 gets no formula sheet.
 
 ## Option letters in explanations
 Options are shuffled on repeat attempts. build.js marks letters in sol/trap/flag as `[[B]]` and the engine shows the letter on screen. Write "Option B" in new content.

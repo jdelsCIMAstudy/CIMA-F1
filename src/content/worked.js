@@ -658,6 +658,20 @@ module.exports = {
   pattern: 'Change in fair value → surplus. Costs to sell → profit or loss.',
 },
 
+'c10-c08': {
+  title: 'Hotels and a mine',
+  q: UL(['Company total for the year ($000): revenue <b>5,000</b>, operating expenses <b>3,800</b>', 'These include the mine, a separate major line sold during the year: revenue <b>1,000</b>, expenses <b>900</b>', 'Loss on selling the mine: <b>300</b> before tax', 'Tax is <b>25%</b> of everything; no interest or investment income']),
+  req: 'Prepare the statement of profit or loss from revenue down.',
+  steps: [
+    { d: 'Revenue = 5,000 − 1,000 = <b>4,000</b>. Expenses = 3,800 − 900 = <b>2,900</b>', w: 'Take the mine out of every line first.' },
+    { d: 'Operating profit = <b>1,100</b>; tax 275; continuing profit = <b>825</b>', w: 'This is what the hotels earn.' },
+    { d: 'Mine before tax: 1,000 − 900 − 300 = <b>(200)</b>', w: 'Its trading profit and the loss on sale go together.' },
+    { d: 'After tax: (200) × 75% = <b>(150)</b>', w: 'The tax saved belongs with the mine, not with the hotels.' },
+    { d: 'Profit for the year = 825 − 150 = <b>675</b>', w: 'Check: (5,000 − 3,800 − 300) × 75% = 675 ✓ Same total, split more usefully.' },
+  ],
+  pattern: 'Strip it out of every line → one post-tax figure → the total is unchanged.',
+},
+
 /* ---------------- Chapter 11 ---------------- */
 'c11-c03': {
   title: 'Day one for a coffee roaster',

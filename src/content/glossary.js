@@ -176,7 +176,10 @@ g('Capital maintenance', 'ch7', '<p>The idea that you only make a profit after k
 // ---------- Chapter 8: single entity accounts
 g('IAS 1', 'ch8', '<p>The old standard on presenting financial statements. Replaced by IFRS 18 for periods beginning on or after 1 January 2027.</p>', ['c8-s01', 'c8-c10']),
 g('IFRS 18', 'ch8', '<p>The standard on presentation and disclosure that replaces IAS 1. It adds five categories and two new required subtotals to the statement of profit or loss. CIMA examines it in objective tests from January 2027.</p>', ['c8-c08', 'c8-c09', 'c8-c10']),
-g('IAS 8', 'ch8', '<p>Now called Basis of Preparation of Financial Statements. Covers accounting policies, changes in estimates and errors, and has taken in general features such as going concern from IAS 1.</p>', ['c8-c02', 'c9-c07']),
+g('IAS 8', 'ch8', '<p>Now called Basis of Preparation of Financial Statements. Covers accounting policies, changes in estimates and errors, and has taken in general features such as going concern from IAS 1.</p>', ['c8-c19', 'c8-c02', 'c9-c07']),
+g('Accounting policy', 'ch8', '<p>A rule or method used to prepare the accounts, such as FIFO. A change is applied as if it had always been used: past years are restated.</p>', ['c8-c19'], ['accounting policies']),
+g('Accounting estimate', 'ch8', '<p>A judgement about an uncertain amount, such as an asset\'s useful life. A change applies from now on; past years are left alone.</p>', ['c8-c19', 'c9-c07'], ['accounting estimates']),
+g('Prior period error', 'ch8', '<p>A mistake in accounts already published. If material, past years are restated.</p>', ['c8-c19'], ['prior period errors']),
 g('Operating profit', 'ch8', '<p>Under IFRS 18: the total of all items in the operating category, and a required subtotal. It excludes investment income, finance costs and tax.</p>', ['c8-c09']),
 g('Offsetting', 'ch8', '<p>Netting an asset against a liability, or income against an expense. Not allowed unless a standard requires or permits it.</p>', ['c8-c02']),
 g('Operating cycle', 'ch8', '<p>The time from buying materials to collecting cash from customers. An item realised or settled within it is current, even beyond 12 months.</p>', ['c8-c05'], ['normal operating cycle']),
