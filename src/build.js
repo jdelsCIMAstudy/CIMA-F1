@@ -7,8 +7,8 @@
 // To add a chapter: write content/chN.js, add it to CHAPTERS, remove it from PENDING, rebuild, run test_app.py.
 const fs = require('fs');
 const path = require('path');
-const CHAPTERS = process.env.CH ? process.env.CH.split(',') : ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'];
-const PENDING = ['10 IFRS 5', '11 IFRS 16', '12 IAS 2 and IAS 10', '13 IAS 7', '14 Short-term finance', '15 Working capital', '16 Receivables and payables', '17 Inventory control', '18 Cash control'];
+const CHAPTERS = process.env.CH ? process.env.CH.split(',') : ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11', 'ch12'];
+const PENDING = ['13 IAS 7', '14 Short-term finance', '15 Working capital', '16 Receivables and payables', '17 Inventory control', '18 Cash control'];
 
 const outcomes = {
   A1a: 'Identify the major regulators', A1b: 'Describe what regulators do', A1c: 'Explain why they regulate financial reporting',
@@ -30,6 +30,7 @@ const about = `<p>Built from your study text chapters, the F1 syllabus and the t
 <p><b>Objective quiz</b> picks kit questions from the chapters you choose (untried first, then weakest) and lists your answer next to the correct one at the end. <b>Mock test</b> is the timed, mixed version.</p>
 <p><b>Look up anything.</b> Long-press any word or phrase and tap <b>Look up</b>. You get the glossary entry and every card that mentions it (offline), plus a Wikipedia summary and dictionary definition when you're online. Underlined terms in cards open their glossary entry directly.</p>
 <p><b>Wrong answers</b> stay in the queue until you get that question right twice in a row. <b>Spaced review</b> brings questions back 1, 3, 7, 14 and 30 days after each correct answer.</p>
+<p><b>Checked against CIMA's blueprint.</b> Items tagged <i>Outside exam blueprint</i> are in the kit but CIMA says they won't be tested, so the timed mock leaves them out. Checked against the 2026–27 blueprint; the 2027–28 one still needs checking.</p>
 <p><b>Purple boxes</b> are either real-world updates since the textbook (not needed for the exam) or flags where the source question has a problem.</p>
 <p><b>Your progress</b> is stored on this device only. Use Backup before switching browser or phone.</p>`;
 
@@ -53,11 +54,36 @@ chapters.forEach(ch => ch.items.forEach(it => { if (it.t === 'c' && WORKED[it.id
 const ALTS = fs.existsSync(path.join(__dirname, 'content', 'alts.js')) ? require('./content/alts.js') : {};
 const usedA = new Set();
 chapters.forEach(ch => ch.items.forEach(it => { if (it.t === 'q' && ALTS[it.id]) { it.alt = (it.alt || []).concat(ALTS[it.id]); usedA.add(it.id); } }));
+// items outside the exam blueprint
+const BP = require('./content/blueprint.js');
+const usedB = new Set();
+chapters.forEach(ch => ch.items.forEach(it => { if (BP[it.id]) { it.bp = BP[it.id]; usedB.add(it.id); } }));
+// Explanations that name an option ("Option B", "D is...") must follow the options when they are shuffled.
+// Mark each letter as [[B]]; the engine swaps in the letter shown on screen.
+const strip = s => String(s).replace(/<[^>]+>/g, '');
+const LET = '[A-F]', VERB = '(?:is|describes?|fails|slips|leaves|looks|sounds|reduce|are|was|raises|mentions|tacks|reverses|forgets?|skips|has)';
+function markLetters(s, bare) {
+  if (typeof s !== 'string') return s;
+  s = s.replace(new RegExp('\\b([Oo]ptions?) (' + LET + '(?:(?:, | and | or |, and )' + LET + ')*)(?![A-Za-z])', 'g'), (m, w, l) => w + ' ' + l.replace(/[A-F]/g, '[[$&]]'));
+  if (!bare) return s;
+  s = s.replace(/(?<![\w$[&;’'<\/·-])([B-F])(?![\w’'\]·])/g, (m, c, i) => /(Part |R and |the |Country )$/.test(s.slice(0, i)) || /^. ?(in CVTU|, V)/.test(s.slice(i)) ? m : '[[' + c + ']]');
+  return s.replace(new RegExp('(?<![\\w$[&;’\'<\\/·-])A(?=(?:[,:;.)?]| =| (?:and|or) \\[\\[| ' + VERB + '\\b))', 'g'), '[[A]]').replace(/\b(so|In) A\b(?=,| )/g, '$1 [[A]]');
+}
+const usesLetters = q => /(^|[^A-Za-z$])[B-F](?![A-Za-z'’0-9])/.test(strip([q.q].concat(q.opts || []).join(' | ')));
+chapters.forEach(ch => ch.items.forEach(q => {
+  if (q.t !== 'q') return;
+  [q].concat(q.alt || []).forEach(v => {
+    const ty = v.type || q.type; if (ty !== 'mcq' && ty !== 'multi') return;
+    const bare = !usesLetters({ q: v.q || q.q, opts: v.opts || q.opts });
+    if (v.sol) v.sol = v.sol.map(x => markLetters(x, bare)); if (v.trap) v.trap = markLetters(v.trap, bare); if (v.flag) v.flag = markLetters(v.flag, bare);
+  });
+}));
 const glossary = fs.existsSync(path.join(__dirname, 'content', 'glossary.js')) ? require('./content/glossary.js') : [];
 
 // integrity checks
 const ids = new Set(); const errs = [];
 Object.keys(WORKED).forEach(k => { if (!usedW.has(k) && !process.env.CH) errs.push('worked.js: no card ' + k); });
+Object.keys(BP).forEach(k => { if (!usedB.has(k) && !process.env.CH) errs.push('blueprint.js: no item ' + k); });
 Object.keys(ALTS).forEach(k => { if (!usedA.has(k) && !process.env.CH) errs.push('alts.js: no question ' + k); });
 chapters.forEach(ch => ch.items.forEach(it => { if (it.ex && !it.ex.q) errs.push(it.id + ' worked example not in Q&A format (add to content/worked.js)'); if (it.ex && it.ex.q) it.ex.steps.forEach((st, i) => { if (!st.d || !st.w) errs.push(it.id + ' step ' + (i + 1) + ' needs d and w'); }); }));
 chapters.forEach(ch => ch.items.forEach(it => {

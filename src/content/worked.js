@@ -618,4 +618,147 @@ module.exports = {
   ],
   pattern: 'Total loss → goodwill → the rest pro rata. The new total must equal the recoverable amount.',
 },
+
+/* ---------------- Chapter 10 ---------------- */
+'c10-c02': {
+  title: 'Delivery vans up for sale',
+  q: UL(['Two vans meet all the held-for-sale criteria today', 'Van 1: carrying amount <b>$18,000</b>, fair value <b>$15,000</b>, costs to sell <b>$600</b>, value in use <b>$16,000</b>', 'Van 2: carrying amount <b>$9,000</b>, fair value <b>$12,000</b>, costs to sell <b>$600</b>']),
+  req: 'At what value is each van held, and what goes to profit or loss?',
+  steps: [
+    { d: 'Van 1: FVLCS = 15,000 − 600 = <b>14,400</b>', w: 'What you’d clear from the sale. Ignore value in use: you aren’t keeping it.' },
+    { d: 'Lower of 18,000 and 14,400 = <b>$14,400</b>. Loss <b>$3,600</b> to profit or loss', w: 'It can’t be worth more to you than you’ll get for it.' },
+    { d: 'Van 2: FVLCS = 12,000 − 600 = <b>11,400</b>', w: 'Higher than carrying amount this time.' },
+    { d: 'Lower of 9,000 and 11,400 = <b>$9,000</b>. No gain', w: 'The $2,400 gain is recorded only when the van is sold.' },
+  ],
+  pattern: 'Work out FV − costs, compare with CA, take the lower. Losses now, gains later.',
+},
+'c10-c03': {
+  title: 'Office sold part-way through its life',
+  q: UL(['Office cost <b>$600,000</b> on 1 January 20X1; life <b>25 years</b>; no residual value; straight line', 'All held-for-sale criteria met on <b>1 October 20X3</b>', 'Fair value then <b>$520,000</b>; costs to sell <b>$15,000</b>', 'Year end 31 December 20X3; not yet sold']),
+  req: 'Calculate 20X3 depreciation, the impairment loss and the year-end value.',
+  steps: [
+    { d: 'Yearly depreciation = 600,000 ÷ 25 = <b>24,000</b>', w: 'The normal charge while it is in use.' },
+    { d: '20X3 depreciation = 24,000 × 9/12 = <b>$18,000</b>', w: 'January to September only. It stops on 1 October.' },
+    { d: 'CA at 1 October = 600,000 − 48,000 − 18,000 = <b>534,000</b>', w: 'Two full years plus nine months.' },
+    { d: 'FVLCS = 520,000 − 15,000 = <b>505,000</b>', w: 'Lower than CA, so use it.' },
+    { d: 'Impairment loss = 534,000 − 505,000 = <b>$29,000</b>', w: 'Profit or loss.' },
+    { d: 'At 31 December: held for sale <b>$505,000</b>', w: 'No depreciation for October to December.' },
+  ],
+  pattern: 'Depreciate to the date → CA → compare with FVLCS → write down → stop.',
+},
+'c10-c05': {
+  title: 'Revalued land about to be sold',
+  q: UL(['Land held under the revaluation model; carrying amount <b>$250,000</b>', 'Revaluation surplus on this land <b>$40,000</b>', 'Now held for sale: fair value <b>$235,000</b>, costs to sell <b>$5,000</b>']),
+  req: 'What happens to the asset, the surplus and profit?',
+  steps: [
+    { d: 'Step 1: 250,000 → 235,000. Fall of <b>15,000</b> to the surplus (OCI)', w: 'Bring it up to date under IAS 16 first. The surplus covers it: 40,000 − 15,000 = 25,000 left.' },
+    { d: 'Step 2: 235,000 → <b>230,000</b>. Loss of <b>5,000</b> to profit or loss', w: 'Costs to sell come from IFRS 5, not from a change in value, so they miss the surplus.' },
+    { d: 'Asset <b>$230,000</b>, surplus <b>$25,000</b>, profit down <b>$5,000</b>', w: 'Check: 250,000 − 230,000 = 20,000 = 15,000 + 5,000 ✓' },
+  ],
+  pattern: 'Change in fair value → surplus. Costs to sell → profit or loss.',
+},
+
+/* ---------------- Chapter 11 ---------------- */
+'c11-c03': {
+  title: 'Day one for a coffee roaster',
+  q: UL(['Lease of a roasting machine for 5 years', 'Payments: <b>$10,000</b> a year in advance, first one paid today', 'Present value of the other four payments: <b>$34,651</b>', 'Legal fees <b>$900</b>; the lessor gives <b>$400</b> cash back', 'Must be removed at the end: present value of the cost <b>$1,500</b>']),
+  req: 'Calculate the lease liability and the right-of-use asset.',
+  steps: [
+    { d: 'Liability = <b>$34,651</b>', w: 'Only payments not yet made. Today’s $10,000 is gone.' },
+    { d: 'Asset starts at 34,651', w: 'Dr asset, Cr lease liability.' },
+    { d: '+ 10,000 paid today + 900 legal fees', w: 'Also part of the price of getting the right to use it.' },
+    { d: '+ 1,500 removal cost', w: 'Cr provision, not lease liability. Same as dismantling in Chapter 9.' },
+    { d: '− 400 cash back', w: 'An incentive makes it cheaper.' },
+    { d: 'Asset = <b>$46,651</b>', w: 'The asset and the liability are different numbers from day one.' },
+  ],
+  pattern: 'Liability = PV of what’s unpaid. Asset = liability + already paid + direct costs + removal − incentives.',
+},
+'c11-c05': {
+  title: 'Kite Co: a van, paid in arrears',
+  q: UL(['4-year lease from 1 January 20X1, <b>$20,000</b> each 31 December', 'Rate <b>6%</b>; present value of the payments <b>$69,302</b>']),
+  req: 'Build the liability for the first two years.',
+  steps: [
+    { d: '20X1 interest: 69,302 × 6% = <b>4,158</b>', w: 'You owed the full amount all year.' },
+    { d: '31 Dec 20X1: 69,302 + 4,158 − 20,000 = <b>53,460</b>', w: 'Of the 20,000, only 15,842 reduced the debt.' },
+    { d: '20X2 interest: 53,460 × 6% = <b>3,208</b>', w: 'Lower, because you owe less.' },
+    { d: '31 Dec 20X2: 53,460 + 3,208 − 20,000 = <b>36,668</b>', w: 'On the calculator: × 1.06 − 20,000 each year. After four years it reaches zero.' },
+  ],
+  pattern: 'Arrears: × (1 + r), then − payment.',
+},
+'c11-c06': {
+  title: 'A shop, paid in advance',
+  q: UL(['5-year lease from 1 January 20X1, <b>$12,000</b> each 1 January, starting on day one', 'Rate <b>7%</b>; present value of the four remaining payments <b>$40,647</b>']),
+  req: 'Calculate the finance cost for 20X1 and 20X2.',
+  steps: [
+    { d: 'Liability on day one = <b>40,647</b>', w: 'The first 12,000 has been paid, so it isn’t owed.' },
+    { d: '20X1 interest: 40,647 × 7% = <b>$2,845</b>. Closing 43,492', w: 'No other payment this year, so the debt grows.' },
+    { d: '1 Jan 20X2: 43,492 − 12,000 = <b>31,492</b>', w: 'Pay first.' },
+    { d: '20X2 interest: 31,492 × 7% = <b>$2,204</b>', w: 'Interest only on what’s left after paying.' },
+  ],
+  pattern: 'Advance: − payment, then × (1 + r).',
+},
+'c11-c07': {
+  title: 'Splitting two liabilities',
+  q: UL(['Lease K (arrears): liability at 31 December 20X1 <b>$53,460</b>; <b>$20,000</b> due each 31 December; 6%; three payments left', 'Lease S (advance): liability at 31 December 20X1 <b>$43,492</b>; <b>$12,000</b> due each 1 January; 7%']),
+  req: 'Split each liability into current and non-current.',
+  steps: [
+    { d: 'K, next year’s closing: 53,460 × 1.06 − 20,000 = <b>36,668</b> → non-current', w: 'This is what will still be owed in a year’s time.' },
+    { d: 'K, current: 53,460 − 36,668 = <b>16,792</b>', w: 'Shortcut check: 20,000 ÷ 1.06³ = 16,792 ✓' },
+    { d: 'S, current: <b>12,000</b>', w: 'It’s paid tomorrow. No time for interest to build up, so it’s all debt you owe today.' },
+    { d: 'S, non-current: 43,492 − 12,000 = <b>31,492</b>', w: 'Stop here. Don’t add another year’s interest.' },
+  ],
+  pattern: 'Arrears: roll forward a year to get non-current. Advance: current is just the next payment.',
+},
+'c11-c11': {
+  title: 'Digger hire with a free month',
+  q: UL(['10-month hire from 1 April 20X1 to 31 January 20X2; short-term exemption used', 'April is free, then <b>$1,500</b> at each month end', 'Year end 31 December 20X1']),
+  req: 'Calculate the expense for 20X1 and the year-end balance.',
+  steps: [
+    { d: 'Total = 9 × 1,500 = <b>13,500</b>', w: 'Only nine months are paid for.' },
+    { d: 'Per month = 13,500 ÷ 10 = <b>1,350</b>', w: 'Spread over all ten months: you have the digger in April too.' },
+    { d: '20X1 expense = 9 × 1,350 = <b>$12,150</b>', w: 'April to December.' },
+    { d: 'Paid = 8 × 1,500 = <b>12,000</b>', w: 'May to December.' },
+    { d: 'Accrual = 12,150 − 12,000 = <b>$150</b>', w: 'Used more than you’ve paid for → liability.' },
+  ],
+  pattern: 'Total ÷ whole term, × months so far. Compare with cash paid so far.',
+},
+
+/* ---------------- Chapter 12 ---------------- */
+'c12-c04': {
+  title: 'Three lines of stock',
+  q: UL(['A: cost <b>$8,000</b>, will sell for <b>$12,000</b>, selling costs <b>$1,000</b>', 'B (damaged): cost <b>$5,000</b>, will sell for <b>$4,500</b>, selling costs <b>$700</b>', 'C: cost so far <b>$15,000</b>, will sell for <b>$19,000</b>, <b>$5,500</b> to complete and sell']),
+  req: 'Calculate the inventory value.',
+  steps: [
+    { d: 'A: NRV = 11,000. Lower is cost: <b>8,000</b>', w: 'Don’t record the profit until it’s sold.' },
+    { d: 'B: NRV = 3,800. Lower is NRV: <b>3,800</b>', w: 'A loss of 1,200 now.' },
+    { d: 'C: NRV = 13,500. Lower is NRV: <b>13,500</b>', w: 'Costs to finish count as well as costs to sell.' },
+    { d: 'Total = <b>$25,300</b>', w: 'In totals, cost is 28,000 and NRV 28,300, which would give 28,000. A’s gain would have hidden the losses on B and C.' },
+  ],
+  pattern: 'NRV for each line, lower for each line, then add up.',
+},
+'c12-c05': {
+  title: 'Same purchases, three answers',
+  q: UL(['No opening inventory', 'Day 1: buy <b>300</b> at <b>$10</b>', 'Day 2: buy <b>200</b> at <b>$12</b>', 'Day 3: sell <b>350</b>', 'Day 4: buy <b>250</b> at <b>$14</b>']),
+  req: 'Calculate closing inventory under FIFO, periodic AVCO and continuous AVCO.',
+  steps: [
+    { d: 'Units left = 750 − 350 = <b>400</b>', w: 'The same whichever method you use.' },
+    { d: 'FIFO: 250 × 14 + 150 × 12 = <b>$5,300</b>', w: 'Count back from the newest until you have 400.' },
+    { d: 'Periodic: 8,900 ÷ 750 = 11.867; × 400 = <b>$4,747</b>', w: 'One average for everything bought: 3,000 + 2,400 + 3,500 = 8,900.' },
+    { d: 'Continuous, before the sale: 5,400 ÷ 500 = <b>$10.80</b>', w: 'Only purchases made so far.' },
+    { d: 'After the sale: 150 × 10.80 = 1,620; + 3,500 = <b>$5,120</b>', w: 'The day 4 purchase joins what’s left.' },
+  ],
+  pattern: 'Units left first. FIFO: newest layers. Periodic: one average. Continuous: average before each sale.',
+},
+'c12-c06': {
+  title: 'Stock lost in a fire: how much was there?',
+  q: UL(['Sales <b>$240,000</b>', 'Opening inventory <b>$30,000</b>; purchases <b>$190,000</b>', 'Case (a): prices are cost <b>plus 20%</b>', 'Case (b): gross profit <b>margin of 20%</b>']),
+  req: 'Calculate closing inventory in each case.',
+  steps: [
+    { d: '(a) Cost of sales = 240,000 ÷ 1.2 = <b>200,000</b>', w: 'Sales are 120% of cost.' },
+    { d: '(a) Closing = 30,000 + 190,000 − 200,000 = <b>$20,000</b>', w: 'What was available less what was sold.' },
+    { d: '(b) Cost of sales = 240,000 × 0.8 = <b>192,000</b>', w: 'Cost is 80% of sales.' },
+    { d: '(b) Closing = 220,000 − 192,000 = <b>$28,000</b>', w: 'Same data, different word, different answer.' },
+  ],
+  pattern: 'Mark-up → divide by (1 + m). Margin → multiply by (1 − g).',
+},
 };

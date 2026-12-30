@@ -25,17 +25,20 @@ Variants come from `v` (ranges `[min,max,step]` or `[[list]]`), `d` (derived val
 Item ids are the keys for saved progress. Never rename them.
 
 ## Coverage so far
-Chapters 1–9 built. Test Yourself bank done: 001–068, 077–093, 166–231, 240–242, 302–325. Objective kit done: Q1–139, 147–163, 173–177, 183, 184, 187, 190–194.
+Chapters 1–12 built. Test Yourself bank done: 001–130, 166–231, 240–244, 302–325. Objective kit done: Q1–139, 147–181, 183, 184, 187, 188, 190–205.
 `content/alts.js` holds extra logic-flipped versions for Ch7–9, keyed by question id.
 
 IFRS 18 is the main version in Ch8: CIMA examines it in objective tests from January 2027 (aicpa-cima.com/resources/download/cgma-syllabus-update). Ch13 (IAS 7) must follow suit: indirect method starts from operating profit, interest and dividends paid are financing, interest and dividends received are investing.
 
 Still to do, by chapter:
-- Ch10 IFRS 5: bank 094–102; objective 172, 178, 179, 181, 188
-- Ch11 IFRS 16: bank 103–130; objective 195–205
-- Ch12 IAS 2 / IAS 10: bank 069–076, 243, 244; objective 164–171, 180
 - Ch13 IAS 7: bank 131–165; objective 140–146, 182, 185, 186, 189
 - Ch14–18 working capital and short-term finance: bank 232–239, 245–301; objective 206–253
+
+## Exam blueprint check (30 Dec 2026)
+Checked against CIMA's Operational blueprint for objective tests Jan 2026 to Jan 2027. `content/blueprint.js` tags items it rules out (withholding/underlying tax calculations; presentation of discontinued operations). Tagged items stay in Learn but are left out of the mock. The 2027–28 blueprint (aicpa-cima.com, free account) has not been read: re-check when the user uploads it. F1 leases exclude sale and leaseback, liability remeasurement and lessor accounting. The user's syllabus PDF is the 2019 version.
+
+## Option letters in explanations
+Options are shuffled on repeat attempts. build.js marks letters in sol/trap/flag as `[[B]]` and the engine shows the letter on screen. Write "Option B" in new content.
 
 ## Hosting (iPhone home-screen app)
 `node build.js` writes `dist/`. Copy `dist/index.html`, `dist/sw.js` and `dist/manifest.webmanifest` into the repo clone (icons and `.nojekyll` are already there), commit and push to main. The service-worker version changes with each build, so the phone picks up the new version on its next online launch. Progress (localStorage) survives updates.

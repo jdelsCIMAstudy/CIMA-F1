@@ -208,6 +208,7 @@ function inst(q, mode) {
   }
   const sc = scope(src, kind === 'num' || (kind === 'flip' && !!src.v));
   const I = { q: src, base: q, sc, kind };
+  let pos = null; // shuffled order of the options, so explanations can name the right letter
   I.text = fill(src.q, sc);
   if (src.type === 'num') I.ans = ev(src.ans, sc);
   if (src.opts) I.opts = src.opts.map(o => fill(o, sc));
@@ -215,11 +216,12 @@ function inst(q, mode) {
   if (src.type === 'multi') I.a = typeof src.a === 'string' ? ev(src.a, sc) : src.a.slice();
   if (src.type === 'match') { I.items = src.items.map(x => fill(x, sc)); I.choices = src.choices; I.a = src.a.slice(); }
   if (kind !== 'orig' && I.opts && !src.fixed && (src.type === 'mcq' || src.type === 'multi')) {
-    const idx = shuffle(I.opts.map((_, i) => i)); I.opts = idx.map(i => I.opts[i]);
+    const idx = shuffle(I.opts.map((_, i) => i)); pos = idx; I.opts = idx.map(i => I.opts[i]);
     I.a = src.type === 'mcq' ? idx.indexOf(I.a) : I.a.map(x => idx.indexOf(x));
   }
   if (kind === 'shuf' && src.type === 'match' && I.items.length > 1) { const idx = shuffle(I.items.map((_, i) => i)); I.items = idx.map(i => I.items[i]); I.a = idx.map(i => I.a[i]); }
-  I.sol = (src.sol || []).map(s => fill(s, sc)); I.trap = fill(src.trap || '', sc); I.flag = src.flag || '';
+  const lt = s => s.replace(/\[\[([A-F])\]\]/g, (m, c) => { const k = c.charCodeAt(0) - 65, j = pos ? pos.indexOf(k) : k; return j < 0 ? c : String.fromCharCode(65 + j); });
+  I.sol = (src.sol || []).map(s => lt(fill(s, sc))); I.trap = lt(fill(src.trap || '', sc)); I.flag = lt(src.flag || '');
   return I;
 }
 function parseNum(s) { if (s == null) return NaN; s = String(s).replace(/[,$£€\s]/g, '').replace(/^\((.*)\)$/, '-$1').replace('−', '-'); if (s === '' || s === '-') return NaN; return Number(s); }
@@ -286,7 +288,7 @@ const typeLabel = { mcq: 'Multiple choice', multi: 'Multiple response', num: 'Nu
 /* ---------- card rendering ---------- */
 function renderCard(el, c) {
   const ch = chById(c.ch);
-  let h = `<div class="card"><div>${(c.lo || []).map(l => `<span class="chip">${l}</span>`).join('')}${c.beyond ? '<span class="chip pur">Beyond syllabus: real-world context</span>' : ''}${c.refresh ? '<span class="chip warn">Refresher</span>' : ''}</div><h2>${c.title}</h2>`;
+  let h = `<div class="card"><div>${(c.lo || []).map(l => `<span class="chip">${l}</span>`).join('')}${c.beyond ? '<span class="chip pur">Beyond syllabus: real-world context</span>' : ''}${c.refresh ? '<span class="chip warn">Refresher</span>' : ''}${c.bp ? '<span class="chip pur">Outside exam blueprint</span>' : ''}</div><h2>${c.title}</h2>`;
   if (c.intro) h += `<div class="intro">${c.intro}</div>`;
   if (c.rule) h += `<div class="rule">${c.rule}</div>`;
   if (c.svg) h += `<div>${c.svg}</div>`;
@@ -305,6 +307,7 @@ function renderCard(el, c) {
   }
   if (c.trap) h += `<div class="box trap"><b>Common trap</b>${c.trap}</div>`;
   if (c.upd) h += `<div class="box upd"><b>Real-world update (not needed for the exam)</b>${c.upd}</div>`;
+  if (c.bp) h += `<div class="box upd"><b>Outside the exam blueprint</b>${c.bp}</div>`;
   h += `<div class="mute">${ch ? 'Ch ' + ch.n + ' · ' : ''}card</div></div>`;
   el.innerHTML = h;
   const steps = [...el.querySelectorAll('.step')];
@@ -323,7 +326,7 @@ function renderCard(el, c) {
    opts.onDone(ok): after submit in practice modes */
 function renderQ(el, I, opts = {}) {
   const q = I.q, L = i => String.fromCharCode(65 + i);
-  const srcTag = `<span class="chip">${esc(q.src || 'Practice')}</span>${I.kind === 'num' ? '<span class="chip warn">Numbers changed</span>' : ''}${I.kind === 'flip' ? '<span class="chip warn">Logic flipped</span>' : ''}<span class="chip">${typeLabel[q.type]}</span>`;
+  const srcTag = `<span class="chip">${esc(q.src || 'Practice')}</span>${I.kind === 'num' ? '<span class="chip warn">Numbers changed</span>' : ''}${I.kind === 'flip' ? '<span class="chip warn">Logic flipped</span>' : ''}<span class="chip">${typeLabel[q.type]}</span>${I.base.bp ? '<span class="chip pur">Outside exam blueprint</span>' : ''}`;
   let h = `<div class="card"><div>${srcTag}</div><div class="qtext">${I.text}</div><div class="qin">`;
   if (q.type === 'mcq' || q.type === 'multi') I.opts.forEach((o, i) => { h += `<button class="opt" data-i="${i}">${q.type === 'multi' ? `<input type="checkbox" tabindex="-1">` : ''}<span class="k">${L(i)}</span><span>${o}</span></button>`; });
   if (q.type === 'num') h += `<div class="numrow">${q.unit === '%' ? '' : `<span>${q.unit != null ? q.unit : '$'}</span>`}<input type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer">${q.unit === '%' ? '<span>%</span>' : ''}<button type="button" class="pm" aria-label="Make negative or positive">±</button></div>`;
@@ -490,11 +493,11 @@ function vTest(kind) {
   const inSrc = (q, ss) => ss.some(k => SRC[k](q));
   const drawCh = () => {
     const ss = srcs();
-    document.getElementById('chl').innerHTML = CH.map(ch => { const n = ch.items.filter(x => x.t === 'q' && inSrc(x, ss)).length; return `<label class="row" style="margin:6px 0"><input type="checkbox" class="mch" value="${ch.id}" ${P.chs.includes(ch.id) ? 'checked' : ''} ${n ? '' : 'disabled'}> <span class="grow">Ch ${ch.n}. ${esc(ch.title)}</span><span class="mute">${n}</span></label>`; }).join('');
+    document.getElementById('chl').innerHTML = CH.map(ch => { const n = ch.items.filter(x => x.t === 'q' && inSrc(x, ss) && (quiz || !x.bp)).length; return `<label class="row" style="margin:6px 0"><input type="checkbox" class="mch" value="${ch.id}" ${P.chs.includes(ch.id) ? 'checked' : ''} ${n ? '' : 'disabled'}> <span class="grow">Ch ${ch.n}. ${esc(ch.title)}</span><span class="mute">${n}</span></label>`; }).join('');
     document.querySelectorAll('.mch').forEach(b => b.onchange = () => { P.chs = [...document.querySelectorAll('.mch:checked')].map(x => x.value); avail(); });
     avail();
   };
-  const pool = () => { const ss = srcs(); return QS.filter(q => P.chs.includes(q.ch) && inSrc(q, ss) && chById(q.ch).items.some(x => x.id === q.id)); };
+  const pool = () => { const ss = srcs(); return QS.filter(q => P.chs.includes(q.ch) && inSrc(q, ss) && (quiz || !q.bp) && chById(q.ch).items.some(x => x.id === q.id)); };
   const avail = () => { const n = pool().length; document.getElementById('avail').textContent = n ? `${n} questions available.` : 'No questions match. Tick a chapter and a source.'; save(); };
   document.querySelectorAll('.msrc').forEach(b => b.onchange = () => { P.src = srcs(); drawCh(); });
   document.getElementById('all').onclick = () => { P.chs = CH.map(c => c.id); drawCh(); };
